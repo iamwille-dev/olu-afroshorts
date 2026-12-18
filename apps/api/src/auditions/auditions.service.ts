@@ -1,3 +1,4 @@
+import { TtsStore } from './tts'
 import { withdrawnPerformers } from '../auth'
 import { PushQueue } from './push'
 import {
@@ -17,12 +18,23 @@ import { inspect, mediaDirectory, type Upload } from './media'
 import { ScriptStore } from './scripts'
 import { packs, type Pack } from './packs'
 
+const prompts = { 'ig-NG': 'ig', 'en-NG': 'en' } as const
+function isLanguage(value: unknown): value is keyof typeof prompts {
+  return typeof value === 'string' && Object.hasOwn(prompts, value)
+}
+
+// Before bilingual capture all recordings used the Igbo prompt.
+const languageSql =
+  "coalesce(json_extract(response,'$.spokenLanguage'),'ig-NG')"
 const termsVersion = '1'
 type Body = Record<string, unknown>
 
 @Injectable()
 export class AuditionsService implements OnModuleDestroy {
   private readonly storage = openStorage()
+  originals() {
+    return this.storage
+  }
   private readonly db = new DatabaseSync(
     join(mediaDirectory(), 'auditions.sqlite'),
   )
@@ -40,6 +52,7 @@ export class AuditionsService implements OnModuleDestroy {
     return this.notifications.device(user, body, register)
   }
 
+  readonly tts: TtsStore
   readonly scripts: ScriptStore
 
   constructor() {
@@ -56,6 +69,7 @@ export class AuditionsService implements OnModuleDestroy {
       );
     `)
     this.initializeReceipts()
+    this.tts = new TtsStore(this.db)
     this.scripts = new ScriptStore(this.db)
   }
 
@@ -83,12 +97,13 @@ export class AuditionsService implements OnModuleDestroy {
         SELECT rowid,account,takeId,packId,lineId,mode,asset,metadata,response FROM receipts_legacy;
         DROP TABLE receipts_legacy;
       `)
-      // One initial receipt per line and one successor per rejected receipt.
+      // One initial receipt per line and language and one successor per rejected receipt.
       // Concurrent writers race on this constraint even across R2 uploads.
       this.db.exec(`
         CREATE UNIQUE INDEX IF NOT EXISTS receipt_ids ON receipts(json_extract(response,'$.receiptId'));
-        CREATE UNIQUE INDEX IF NOT EXISTS receipt_attempts ON receipts(
-          account, packId, lineId, coalesce(json_extract(response,'$.replacesReceiptId'),'')
+        DROP INDEX IF EXISTS receipt_attempts;
+        CREATE UNIQUE INDEX IF NOT EXISTS receipt_language_attempts ON receipts(
+          account, packId, lineId, ${languageSql}, coalesce(json_extract(response,'$.replacesReceiptId'),'')
         );
         COMMIT;
       `)
@@ -135,6 +150,14 @@ export class AuditionsService implements OnModuleDestroy {
     return profile
   }
 
+  voice(user: string, body?: Body) {
+    this.requireAgreement(user)
+    const lang = this.profile(user).language === 'ig' ? 'ig' : 'en'
+    return body === undefined
+      ? this.tts.state(user, lang)
+      : this.tts.decide(user, lang, body)
+  }
+
   private requireAgreement(user: string) {
     if (!this.profile(user).termsVersion)
       throw new ForbiddenException('Complete onboarding first')
@@ -169,6 +192,18 @@ export class AuditionsService implements OnModuleDestroy {
     return this.claimed(user, packId)
   }
 
+  progress(user: string) {
+    this.requireAgreement(user)
+    return this.db
+      .prepare(
+        `
+      SELECT DISTINCT packId, lineId, ${languageSql} AS spokenLanguage
+      FROM receipts WHERE account=?
+    `,
+      )
+      .all(user)
+  }
+
   receipts(user: string) {
     this.requireAgreement(user)
     return this.db
@@ -181,15 +216,18 @@ export class AuditionsService implements OnModuleDestroy {
 
   dashboard(user: string) {
     this.requireAgreement(user)
-    // Only rejected receipts can be replaced. Approval permanently closes a line.
+    // Only rejected receipts can be replaced. Approval closes only that language.
     const rows = this.db
       .prepare(
         `
       SELECT r.response, c.manifest, json_extract(r.metadata,'$.seconds') AS seconds,
-        d.status, d.reason, d.reviewedAt
+        d.status, d.reason, d.reviewedAt, f.amountKobo, f.paidAt,
+        EXISTS(SELECT 1 FROM tts_coverage t
+          WHERE t.receiptId=json_extract(r.response,'$.receiptId')) AS covered
       FROM receipts r
       JOIN claims c USING (account, packId)
       LEFT JOIN decisions d ON d.receiptId=json_extract(r.response,'$.receiptId')
+      LEFT JOIN tts_fees f ON f.receiptId=d.receiptId
       WHERE r.account=? ORDER BY r.rowid DESC
     `,
       )
@@ -202,6 +240,7 @@ export class AuditionsService implements OnModuleDestroy {
         takeId,
         packId,
         lineId,
+        spokenLanguage = 'ig-NG',
         mode,
         receivedAt,
       } = JSON.parse(String(row.response))
@@ -227,6 +266,7 @@ export class AuditionsService implements OnModuleDestroy {
         takeId,
         packId,
         lineId,
+        spokenLanguage,
         title,
         role,
         ig: line.ig,
@@ -240,6 +280,10 @@ export class AuditionsService implements OnModuleDestroy {
         reason: status === 'rejected' ? row.reason : null,
         rateKobo,
         earnedKobo,
+        ...(row.covered && status === 'pending' ? { ttsPending: true } : {}),
+        ...(row.amountKobo
+          ? { ttsFee: { amountKobo: row.amountKobo, paidAt: row.paidAt } }
+          : {}),
       }
     })
     return { estimatedKobo, items }
@@ -247,7 +291,16 @@ export class AuditionsService implements OnModuleDestroy {
 
   async submit(user: string, body: Body, file?: Upload) {
     this.requireAgreement(user)
-    const { packId, lineId, mode, takeId, replacesReceiptId } = body ?? {}
+    const {
+      packId,
+      lineId,
+      mode,
+      takeId,
+      replacesReceiptId,
+      spokenLanguage = 'ig-NG',
+    } = body ?? {}
+    if (!isLanguage(spokenLanguage))
+      throw new BadRequestException('Unsupported spoken language')
     if (
       !file ||
       typeof packId !== 'string' ||
@@ -267,13 +320,16 @@ export class AuditionsService implements OnModuleDestroy {
     )
       throw new BadRequestException('Invalid replacesReceiptId')
     const pack = this.claimed(user, packId)
-    if (!pack?.lines.some((line) => line.id === lineId))
-      throw new NotFoundException()
+    const line = pack?.lines.find((line) => line.id === lineId)
+    if (!line) throw new NotFoundException()
+    if (!line[prompts[spokenLanguage]]?.trim())
+      throw new BadRequestException('Missing prompt in this language')
     const media = await inspect(file, mode)
     const receipt = {
       receiptId: randomUUID(),
       ...(replacesReceiptId && { replacesReceiptId }),
       takeId,
+      spokenLanguage,
       lineId,
       packId,
       mode,
@@ -292,6 +348,7 @@ export class AuditionsService implements OnModuleDestroy {
         first.replacesReceiptId !== replacesReceiptId ||
         first.packId !== packId ||
         first.lineId !== lineId ||
+        (first.spokenLanguage ?? 'ig-NG') !== spokenLanguage ||
         first.mode !== mode ||
         first.sha256 !== media.sha256
       )
@@ -305,10 +362,10 @@ export class AuditionsService implements OnModuleDestroy {
       .prepare(
         `
       SELECT json_extract(response,'$.receiptId') AS id FROM receipts
-      WHERE account=? AND packId=? AND lineId=? ORDER BY rowid DESC LIMIT 1
+      WHERE account=? AND packId=? AND lineId=? AND ${languageSql}=? ORDER BY rowid DESC LIMIT 1
     `,
       )
-      .get(user, packId, lineId)
+      .get(user, packId, lineId, spokenLanguage)
     if (
       latest?.id !== replacesReceiptId ||
       (replacesReceiptId &&
@@ -350,7 +407,13 @@ export class AuditionsService implements OnModuleDestroy {
           lineId,
           mode,
           this.storage?.uri(receipt) ?? file.path,
-          JSON.stringify(media),
+          JSON.stringify({
+            ...media,
+            ttsGrant:
+              mode === 'audio'
+                ? this.tts.grant(user, body.ttsGrant)
+                : undefined,
+          }),
           JSON.stringify(receipt),
         )
       if (insert.changes) {

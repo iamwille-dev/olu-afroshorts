@@ -46,7 +46,7 @@ test('Android queue sends Expo tap data and feedback, retries outages and drops 
     CREATE TABLE receipts(account,packId,lineId,response);
     CREATE TABLE claims(account,packId,manifest);
     INSERT INTO claims VALUES ('actor','call','{"title":"Call"}');
-    INSERT INTO receipts VALUES ('actor','call','1','{"receiptId":"take"}');`);
+    INSERT INTO receipts VALUES ('actor','call','1','{"receiptId":"take","spokenLanguage":"en-NG"}');`);
   const queue = new PushQueue(db);
   t.after(() => queue.close());
   queue.start();
@@ -86,7 +86,7 @@ test('Android queue sends Expo tap data and feedback, retries outages and drops 
   assert.equal(android.restricted_package_name, 'com.afroshorts.olu');
   assert.deepEqual(notification, {
     title: 'Take rejected',
-    body: 'Call · Line 1\nSmile',
+    body: 'Call · Nigerian English · Line 1\nSmile',
   });
   assert.deepEqual(JSON.parse(data.body), {
     kind: 'rejected',

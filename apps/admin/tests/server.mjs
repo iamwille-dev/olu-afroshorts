@@ -6,6 +6,7 @@ const dir = mkdtempSync(join(tmpdir(), "olu-studio-"));
 const api = fork("../api/dist/main.js", {
   env: {
     PATH: process.env.PATH,
+    OLU_TTS_LICENSE: "tts-1",
     OLU_DEMO: "1",
     DATA_DIR: dir,
     PORT: "4510",

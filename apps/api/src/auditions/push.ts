@@ -94,10 +94,15 @@ export class PushQueue {
         INSERT INTO push_jobs(device,kind,packId,title)
         SELECT device,'published',NEW.id,json_extract(NEW.snapshot,'$.title') FROM push_devices;
       END;
-      CREATE TRIGGER IF NOT EXISTS notify_decision AFTER INSERT ON decisions
+      DROP TRIGGER IF EXISTS notify_decision;
+      CREATE TRIGGER IF NOT EXISTS notify_spoken_decision AFTER INSERT ON decisions
       BEGIN
         INSERT INTO push_jobs(device,kind,packId,title,receiptId,lineId,feedback)
-        SELECT p.device,NEW.status,r.packId,json_extract(c.manifest,'$.title'),NEW.receiptId,r.lineId,NEW.reason
+        SELECT p.device,NEW.status,r.packId,
+          json_extract(c.manifest,'$.title') || ' · ' ||
+          CASE json_extract(r.response,'$.spokenLanguage')
+            WHEN 'en-NG' THEN 'Nigerian English' ELSE 'Igbo' END,
+          NEW.receiptId,r.lineId,NEW.reason
         FROM receipts r JOIN claims c USING(account,packId) JOIN push_devices p ON p.account=r.account
         WHERE json_extract(r.response,'$.receiptId')=NEW.receiptId;
       END;

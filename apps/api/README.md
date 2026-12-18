@@ -21,11 +21,11 @@ For isolated OAuth testing, run `npm run build` then `npm start` with environmen
 ## Local audition contract
 
 - Get the current user with `GET /api/v1/me`.
-- Under `/api/v1/auditions`, read `GET /profile`. A null language or version requires onboarding. Submit `POST /profile` with `{"language":"en","termsVersion":"1","accepted":true,"adult":true}`. The other language is `ig`.
+- Under `/api/v1/auditions`, read `GET /profile`. A null language or version requires onboarding. Submit `POST /profile` with `{"language":"en","termsVersion":"1","accepted":true,"adult":true}`. The other language is `ig`. This choice controls the interface and agreement language.
 - List `GET /packs` then `POST /packs/:id/claim`. Cache the returned script to record offline.
-- Reconnect and send `POST /takes` as multipart form data with `packId`, `lineId`, `takeId`, `mode` (audio or video) and `file`. The first accepted copy returns HTTP 202 and a durable receipt. Retry the same take ID and bytes after a lost reply. Reusing the ID for changed content returns 409. Reconcile with `GET /takes`.
-- To re-record a rejected line, send a fresh `takeId` and include `replacesReceiptId` with the latest rejected receipt ID for that contributor, pack and line. The new receipt starts pending and retains this link in both `GET /takes` and `GET /dashboard`. Retry with the same ID, link and bytes if the reply is lost. Stale attempts, missing links on repeat submissions and replacements of pending or approved takes return 409. Studio retains each recording and its own review.
-- Back up `auditions.sqlite` before the first rollout with replacements. At startup the API transactionally rebuilds the legacy receipts table, preserving row order and asset references. A unique index allows one original and one successor per rejected receipt. No R2 objects move during this upgrade.
+- Reconnect and send `POST /spoken-takes` as multipart form data with `spokenLanguage` (`ig-NG` or `en-NG`), `packId`, `lineId`, `takeId`, `mode` (audio or video) and `file`. The first accepted copy returns HTTP 202 and a durable receipt. Retry the same take ID and bytes after a lost reply. Reusing the ID for changed content returns 409. Reconcile with `GET /takes` or request distinct submitted lines by language with `GET /takes?view=progress`. Legacy clients can still use `POST /takes`. Missing language tags mean Igbo.
+- To re-record a rejected line, send a fresh `takeId` and include `replacesReceiptId` with the latest rejected receipt ID for that contributor, pack, line and spoken language. The new receipt starts pending and retains this link in both `GET /takes` and `GET /dashboard`. Retry with the same ID, link and bytes if the reply is lost. Stale attempts, missing links on repeat submissions and replacements of pending or approved takes return 409. Studio retains each recording and its own review.
+- Back up `auditions.sqlite` before the first rollout with replacements. At startup the API transactionally rebuilds the legacy receipts table, preserving row order and asset references. A unique index allows one original per contributor, pack, line and language, and one successor per rejected receipt. Back up before this migration. Older servers cannot enforce this rule once both languages have been submitted. No R2 objects move during this upgrade.
 - Receipts indicate intake only. No payout, quality approval, training permission or model release is implied.
 
 ## Private recording storage
@@ -50,7 +50,7 @@ For a same-origin Studio proxy, forward the session cookie, request origin and R
 
 - `GET /api/v1/reviews` lists independent submissions with the frozen script, speaker pseudonym and decision state.
 - `GET /api/v1/reviews/:receiptId/media` streams the private recording, including single byte ranges for seeking.
-- `POST /api/v1/reviews/:receiptId/decision` accepts `status` of `approved` or `rejected` and an optional `reason` of up to 1000 characters. Rejection requires a nonblank reason. Decisions are final for the pilot. The first writer receives 201 and any later decision returns 409. SQLite retains the reviewer ID and timestamp. Review does not initiate payment or grant additional usage rights.
+- `POST /api/v1/reviews/:receiptId/decision` accepts `status` of `approved` or `rejected` and an optional `reason` of up to 1000 characters. Rejection requires a nonblank reason. Decisions are final for the pilot. The first writer receives 201 and any later decision returns 409. SQLite retains the reviewer ID and timestamp. Approval accrues a fee for separately licensed audio only. See [commercial speech licensing](../../TTS-LICENSING.md). Review never initiates a transfer or grants usage rights.
 
 ## Contributor dashboard
 

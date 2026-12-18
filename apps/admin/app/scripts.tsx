@@ -35,6 +35,11 @@ import {
 } from "lucide-react";
 import { Logo, StudioHeader } from "./studio-header";
 
+import {
+  prompts as spokenPrompts,
+  languages,
+  type SpokenLanguage,
+} from "./spoken";
 type Line = { en: string; ig: string; direction: string };
 type Brief = {
   title: string;
@@ -65,6 +70,7 @@ type Props = {
   library: Library;
   setLibrary: (l: Library) => void;
   back: () => void;
+  openData: () => void;
   refresh: () => Promise<void>;
   signOut: () => Promise<void>;
   busy: boolean;
@@ -219,7 +225,7 @@ function BriefForm({
             />
           </label>
           <label>
-            Pilot rate per line (₦)
+            Pilot rate per recording (₦)
             <input
               required
               name="rate"
@@ -250,7 +256,9 @@ function BriefForm({
             />
           </label>
         )}
-        <p>Igbo · Private pilot · Rates are examples only.</p>
+        <p>
+          Igbo and Nigerian English · Private pilot · Rates are examples only.
+        </p>
         {error && (
           <div className="notice" role="alert">
             {error}
@@ -290,6 +298,7 @@ export function Scripts({
   refresh,
   signOut,
   back,
+  openData,
 }: Props) {
   const [current, open] = useState(""),
     [creating, create] = useState(false),
@@ -334,6 +343,7 @@ export function Scripts({
         library={library}
         room="scripts"
         switchRoom={back}
+        openData={openData}
         refresh={refresh}
         signOut={signOut}
         busy={busy}
@@ -344,7 +354,7 @@ export function Scripts({
             <h1>{editor ? "Audition scripts" : "Script review"}</h1>
             <p>
               {editor
-                ? "Write the Igbo dialogue, direct the performance and publish approved scripts."
+                ? "Write both spoken versions, direct each line and publish approved scripts."
                 : "Check meaning, natural phrasing, spelling and performance direction."}
             </p>
           </div>
@@ -429,7 +439,8 @@ export function Scripts({
                   {s.title}
                   <small>
                     {s.role} · {s.lines.length}{" "}
-                    {s.lines.length === 1 ? "line" : "lines"} · Igbo
+                    {s.lines.length === 1 ? "line" : "lines"} · Igbo and
+                    Nigerian English
                   </small>
                 </span>
                 <Badge status={s.status} />
@@ -468,7 +479,7 @@ const prompts = {
   ],
   approve: [
     "Approve script",
-    "Confirm the English meaning, natural Igbo, spelling and performance directions for every line. The editor can then publish this version.",
+    "Check the spoken Nigerian English and Igbo, spelling and performance directions for every line. The editor can then publish this version.",
   ],
   return: ["Request changes", "Tell the editor which lines need work and why."],
   publish: [
@@ -491,6 +502,7 @@ function Room({
   close: () => void;
   record: (s: Script) => void;
 }) {
+  const [previewLanguage, preview] = useState<SpokenLanguage>("ig-NG");
   const [doc, setDoc] = useState(initial),
     [index, setIndex] = useState(0),
     [dirty, mark] = useState(false),
@@ -767,7 +779,7 @@ function Room({
             <div className="between">
               <div className="eyebrow">
                 <Languages />
-                English to Igbo
+                Igbo and Nigerian English
               </div>
               <button onClick={() => show("preview")}>
                 <Smartphone />
@@ -789,7 +801,7 @@ function Room({
             </div>
             <p className="context">{doc.description}</p>
             <div className="scene-details">
-              {doc.role} · {amount(doc.rateKobo)} per approved line · Pilot
+              {doc.role} · {amount(doc.rateKobo)} per approved recording · Pilot
             </div>
             {doc.feedback && (
               <div className="feedback">
@@ -854,7 +866,7 @@ function Room({
                 <fieldset disabled={busy}>
                   <label>
                     <TextAlignStart />
-                    English source
+                    Nigerian English
                     <textarea
                       rows={2}
                       value={selected.en}
@@ -946,8 +958,30 @@ function Room({
             <small>
               Line {number(index)} of {doc.lines.length}
             </small>
-            <h2 lang="ig">{selected.ig || "Igbo line"}</h2>
-            <p>{selected.en}</p>
+            <label>
+              Recording language
+              <select
+                value={previewLanguage}
+                onChange={(e) => preview(e.target.value as SpokenLanguage)}
+              >
+                {languages.map((l) => (
+                  <option key={l} value={l}>
+                    {spokenPrompts[l].label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <h2 lang={previewLanguage}>
+              {selected[spokenPrompts[previewLanguage].field] ||
+                spokenPrompts[previewLanguage].label + " line"}
+            </h2>
+            {languages
+              .filter((l) => l !== previewLanguage)
+              .map((l) => (
+                <p key={l} lang={l}>
+                  {selected[spokenPrompts[l].field]}
+                </p>
+              ))}
             <div>
               <Clapperboard />
               {selected.direction || "Performance direction"}
@@ -962,13 +996,14 @@ function Room({
             {doc.title} ·{" "}
             {action === "remove"
               ? "Line " + number(index)
-              : doc.lines.length + " lines · Igbo"}
+              : doc.lines.length + " lines · Igbo and Nigerian English"}
           </p>
           <p>{prompts[action][1]}</p>
           {action === "publish" && (
             <strong>
-              Pilot total per performer ·{" "}
-              {amount(doc.rateKobo * doc.lines.length)}
+              {amount(doc.rateKobo * doc.lines.length)} per language ·{" "}
+              {amount(doc.rateKobo * doc.lines.length * languages.length)} for
+              both per performer
             </strong>
           )}
           {action === "return" && (

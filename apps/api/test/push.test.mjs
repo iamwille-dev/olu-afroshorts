@@ -62,7 +62,7 @@ test('push fanout, retry, user isolation and registration turnover', async (t) =
   await queue.flush();
   assert.equal(sends.length, 3);
   assert.equal(sends[2].token, a.token);
-  assert.equal(sends[2].payload.aps.alert.body, 'Mother · Line 3\nTry again');
+  assert.equal(sends[2].payload.aps.alert.body, 'Mother · Igbo · Line 3\nTry again');
   db.exec('UPDATE push_jobs SET due=0');
   outcome = 'accepted';
   await queue.flush();

@@ -1,0 +1,383 @@
+.rooms .data-link {
+  border: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.dataset {
+  max-width: 1500px;
+  margin: auto;
+  padding: 40px clamp(16px, 4vw, 64px) 60px;
+  font-variant-numeric: tabular-nums;
+}
+.ds-top,
+.ds-buttons,
+.ds-caption,
+.ds-bottom,
+.ds-controls,
+.ds-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ds-top,
+.ds-bottom {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dataset p,
+.ds-caption,
+.ds-bottom,
+.ds-guide {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ds-top p {
+  margin-top: 6px;
+}
+.ds-top button {
+  min-height: 44px;
+}
+.dataset [role="alert"] {
+  color: #982035;
+  margin-top: 20px;
+}
+.ds-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr 1.1fr;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 26px 0 30px;
+}
+.ds-metrics > div {
+  padding: 20px clamp(15px, 2vw, 32px);
+}
+.ds-metrics > div + div {
+  border-left: 1px solid var(--line);
+}
+.ds-metrics > div:last-child {
+  background: var(--brand-panel);
+  color: var(--brand-text);
+}
+.ds-metrics strong {
+  display: block;
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+.ds-metrics p b {
+  float: right;
+  color: var(--ink);
+}
+.ds-bar {
+  height: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+  display: flex;
+  margin: 14px 0 9px;
+}
+.ds-bar i {
+  background: var(--brand);
+}
+.ds-bar i + i {
+  background: #425882;
+}
+.ds-bar ~ p:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--brand);
+}
+.ds-bar + p + p:before {
+  background: #425882;
+}
+.ds-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ds-controls label,
+.ds-controls input {
+  margin-top: 0;
+}
+.ds-controls label {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.ds-controls svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+}
+.ds-controls input,
+.ds-controls select {
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+}
+.ds-controls input {
+  width: 100%;
+  padding-left: 38px;
+}
+.ds-controls select {
+  cursor: pointer;
+  font-weight: 680;
+}
+.ds-caption {
+  min-height: 54px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.ds-caption span {
+  margin-left: auto;
+}
+.ds-caption button {
+  border: none;
+  min-height: 26px;
+  font-size: 13px;
+  padding: 0 6px;
+  color: var(--brand-text);
+}
+.ds-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ds-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.ds-scroll th,
+.ds-scroll td {
+  padding: 12px 16px;
+}
+.ds-scroll th {
+  font-size: 13px;
+  color: var(--muted);
+  background: #f5f7fa;
+}
+.ds-scroll td {
+  border-top: 1px solid var(--line);
+}
+.ds-scroll tr:hover td,
+.ds-detail {
+  background: #f8fbfa;
+}
+.ds-scroll button {
+  padding: 0;
+  background: none;
+  min-height: 22px;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-align: left;
+}
+.ds-scroll th svg {
+  width: 14px;
+  height: 14px;
+}
+.ds-scroll td button {
+  white-space: normal;
+  max-width: 270px;
+  min-width: 190px;
+  line-height: 1.35;
+}
+.ds-scroll td svg {
+  color: var(--brand-text);
+}
+.ds-scroll button:hover {
+  color: var(--brand-text);
+}
+.ds-scroll small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 580;
+}
+.ds-scroll code {
+  font-size: 13px;
+}
+.ds-scroll [data-training] {
+  font-size: 12px;
+  font-weight: 750;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #eef1f7;
+  color: #4b5871;
+}
+.ds-scroll [data-training="Ready"] {
+  background: var(--tint);
+  color: var(--brand-text);
+}
+.ds-scroll [data-training="Unpaid"] {
+  background: #fff1da;
+  color: #844800;
+}
+.ds-detail p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ds-detail p[lang] {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 720;
+  margin-bottom: 7px;
+}
+.ds-bottom,
+.ds-guide {
+  margin-top: 16px;
+}
+.ds-bottom button {
+  padding: 0 8px;
+  min-height: 34px;
+}
+.ds-empty {
+  padding: 32px 16px;
+  text-align: center;
+}
+@media (max-width: 980px) {
+  .ds-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds-controls label {
+    min-width: 0;
+  }
+  .ds-controls select {
+    min-width: 0;
+  }
+  .ds-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ds-metrics > div:nth-child(3) {
+    border-left: 0;
+  }
+  .ds-metrics > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 620px) {
+  .studio-header:has(.data-link, .rooms > span:nth-child(3)) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 7px;
+  }
+  .studio-header:has(.data-link, .rooms > span:nth-child(3)) .rooms {
+    order: 5;
+    width: 100%;
+    margin: 0;
+  }
+  .studio-header .rooms > * {
+    flex: 1;
+  }
+  .ds-scroll table,
+  .ds-scroll tbody {
+    display: block;
+  }
+  .ds-scroll thead {
+    display: flex;
+    overflow-x: auto;
+  }
+  .ds-scroll th {
+    display: none;
+    padding: 11px 8px;
+  }
+  .ds-scroll thead tr {
+    display: flex;
+    flex: 1;
+    background: #f5f7fa;
+  }
+  .ds-scroll th[aria-sort] {
+    display: block;
+  }
+  .ds-scroll th button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .ds-take {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 6px;
+    border-top: 1px solid var(--line);
+    padding: 15px;
+  }
+  .ds-take td {
+    padding: 0;
+    border: none;
+    white-space: normal;
+  }
+  .ds-take td:first-child {
+    grid-column: 1/-1;
+  }
+  .ds-take td:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .ds-take td:nth-child(2):before {
+    display: inline;
+    margin-right: 7px;
+  }
+  .ds-take td[data-label]:before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .ds-scroll tr:has(.ds-detail),
+  .ds-scroll .ds-detail {
+    display: block;
+  }
+  .dataset {
+    padding-top: 24px;
+  }
+  .ds-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-controls label {
+    grid-column: span 2;
+  }
+  .ds-controls select:last-child {
+    grid-column: span 2;
+  }
+  .ds-caption {
+    gap: 4px;
+  }
+  .ds-caption span {
+    margin: 0;
+    width: 100%;
+  }
+  .ds-metrics {
+    margin: 18px 0;
+  }
+  .ds-metrics > div {
+    padding: 12px;
+  }
+  .ds-metrics p b {
+    float: none;
+    display: block;
+  }
+  .ds-metrics p,
+  .ds-metrics small {
+    font-size: 12px;
+  }
+  .ds-top .ds-buttons {
+    flex-wrap: wrap;
+  }
+  .ds-top button {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}

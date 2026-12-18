@@ -1,4 +1,10 @@
-import { Clapperboard, LogOut, NotebookPen, RefreshCw } from "lucide-react";
+import {
+  Table2,
+  Clapperboard,
+  LogOut,
+  NotebookPen,
+  RefreshCw,
+} from "lucide-react";
 import type { Library } from "./scripts";
 
 export function Logo() {
@@ -11,7 +17,9 @@ export function Logo() {
 
 type Props = {
   library: Library | null;
-  room: "takes" | "scripts";
+  room: "takes" | "scripts" | "data";
+  openData?: () => void;
+  openScripts?: () => void;
   switchRoom: () => void;
   refresh: () => void;
   signOut: () => void;
@@ -22,6 +30,8 @@ export function StudioHeader({
   library,
   room,
   switchRoom,
+  openData,
+  openScripts,
   refresh,
   signOut,
   busy,
@@ -30,7 +40,12 @@ export function StudioHeader({
   const submitted = library?.scripts.filter(
     (s) => s.status === "submitted",
   ).length;
-  const refreshLabel = room === "takes" ? "Refresh queue" : "Refresh scripts";
+  const refreshLabel =
+    room === "data"
+      ? "Refresh data"
+      : room === "takes"
+        ? "Refresh queue"
+        : "Refresh scripts";
 
   return (
     <header className="studio-header">
@@ -54,12 +69,24 @@ export function StudioHeader({
               Scripts
             </span>
           ) : (
-            <button className="switch-room" onClick={switchRoom}>
+            <button className="switch-room" onClick={openScripts ?? switchRoom}>
               <NotebookPen />
               Scripts
               {!!submitted && <span>{submitted}</span>}
             </button>
           )}
+          {role === "admin" &&
+            (room === "data" ? (
+              <span aria-current="page">
+                <Table2 />
+                Data
+              </span>
+            ) : (
+              <button className="data-link" onClick={openData}>
+                <Table2 />
+                Data
+              </button>
+            ))}
         </div>
       )}
       <div className="spacer" />

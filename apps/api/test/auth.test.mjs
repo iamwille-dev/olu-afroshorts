@@ -115,6 +115,13 @@ test(
       201,
       post(agreement, { cookie, origin: 'olu://' }),
     );
+    const voice = api + '/voice-permissions';
+    const offer = await (await request(voice, 200, { headers })).json();
+    assert.equal(offer.enabled, false);
+    assert.equal(offer.grantId, null);
+    await request(voice, 403, post({
+      ...offer, action: 'grant', accepted: true, adult: true, earlier: false,
+    }, headers));
     await request(push, 400, post({ ...device, token: 'bad' }, headers));
     for (let i = 0; i < 2; i++) {
       assert.deepEqual(
@@ -179,6 +186,7 @@ test(
       takeId: one.takeId,
       packId: pack.id,
       lineId: '3',
+      spokenLanguage: 'ig-NG',
       title: pack.title,
       role: pack.role,
       ig: pack.lines[2].ig,

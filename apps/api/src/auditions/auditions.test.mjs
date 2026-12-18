@@ -280,3 +280,64 @@ test('upgrades legacy receipt uniqueness with history and playback references in
   assert.deepEqual(restarted.receipts('a'), [second.receipt, receipt])
   assert.equal(restarted.dashboard('a').estimatedKobo, 0)
 })
+
+test('each spoken language has its own first take, review, retry and estimate', async (t) => {
+  const service = fixture(t)
+  service.accept('a', terms)
+  service.claim('a', 'mother')
+  const file = clip('wav')
+  const { receipt: ig } = await service.submit('a', upload, file)
+  assert.equal(ig.spokenLanguage, 'ig-NG')
+  // Simulate the prior production schema and a pre-language receipt.
+  service.db.exec(`
+    UPDATE receipts SET response=json_remove(response,'$.spokenLanguage');
+    DROP INDEX receipt_language_attempts;
+    CREATE UNIQUE INDEX receipt_attempts ON receipts(account,packId,lineId,coalesce(json_extract(response,'$.replacesReceiptId'),''));
+    CREATE TABLE decisions(receiptId TEXT PRIMARY KEY, status TEXT, reason TEXT, reviewedAt TEXT);
+    INSERT INTO decisions SELECT json_extract(response,'$.receiptId'),'approved',null,'2026-01-01' FROM receipts;
+  `)
+  const db = new AuditionsService()
+  t.after(() => db.onModuleDestroy())
+  const en = { ...upload, spokenLanguage: 'en-NG', takeId: 'english' }
+  await assert.rejects(db.submit('a', { ...en, spokenLanguage: 'fr' }, file), {
+    status: 400,
+  })
+  await assert.rejects(db.submit('a', { ...en, takeId: upload.takeId }, file), {
+    status: 409,
+  })
+  await assert.rejects(
+    db.submit('a', { ...en, spokenLanguage: 'ig-NG' }, file),
+    { status: 409 },
+  )
+  const { receipt } = await db.submit('a', en, file)
+  assert.equal(receipt.spokenLanguage, 'en-NG')
+  assert.equal((await db.submit('a', en, file)).stored, false)
+  await assert.rejects(db.submit('a', { ...en, takeId: 'duplicate' }, file), {
+    status: 409,
+  })
+  db.db
+    .prepare("INSERT INTO decisions VALUES (?,'rejected','Noise','2026-01-02')")
+    .run(receipt.receiptId)
+  const retry = { ...en, takeId: 'retry', replacesReceiptId: receipt.receiptId }
+  await assert.rejects(
+    db.submit('a', { ...retry, spokenLanguage: 'ig-NG' }, file),
+    { status: 409 },
+  )
+  const next = await db.submit('a', retry, file)
+  db.db
+    .prepare("INSERT INTO decisions VALUES (?,'approved',null,'2026-01-03')")
+    .run(next.receipt.receiptId)
+  const dashboard = db.dashboard('a')
+  assert.deepEqual(
+    db
+      .progress('a')
+      .map((r) => r.spokenLanguage)
+      .sort(),
+    ['en-NG', 'ig-NG'],
+  )
+  assert.equal(dashboard.estimatedKobo, 40000)
+  assert.deepEqual(
+    dashboard.items.map((i) => i.spokenLanguage),
+    ['en-NG', 'en-NG', 'ig-NG'],
+  )
+})

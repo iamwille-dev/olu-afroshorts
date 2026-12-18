@@ -1,4 +1,5 @@
 "use client";
+import { DataRoom } from "./data-room";
 import { Scripts, type Library } from "./scripts";
 import { Logo, StudioHeader } from "./studio-header";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -25,12 +26,14 @@ import {
   TextAlignStart,
   TriangleAlert,
 } from "lucide-react";
+import { prompts, type SpokenLanguage } from "./spoken";
 type Status = "pending" | "approved" | "rejected";
 type Take = {
   receiptId: string;
   title: string;
   role: string;
   lineId: string;
+  spokenLanguage?: SpokenLanguage;
   ig: string;
   en: string;
   direction: string;
@@ -42,6 +45,7 @@ type Take = {
   status: Status;
   reason: string | null;
   reviewedAt: string | null;
+  ttsFee?: { amountKobo: number; paidAt: string | null };
 };
 const endpoint = "/api/v1/reviews";
 const filters = {
@@ -56,7 +60,9 @@ const icons = {
   rejected: CircleX,
   all: Layers,
 };
-const line = (t: Take) => "Line " + t.lineId.padStart(2, "0");
+const prompt = (t: Take) => prompts[t.spokenLanguage ?? "ig-NG"];
+const line = (t: Take) =>
+  "Line " + t.lineId.padStart(2, "0") + " · " + prompt(t).label;
 const date = (s: string) =>
   new Date(s).toLocaleString("en", {
     month: "short",
@@ -70,6 +76,89 @@ const post = (path: string, data: object) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
+function Fee({ take, refresh }: { take: Take; refresh: () => Promise<void> }) {
+  const [reference, setReference] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const fee = take.ttsFee;
+  if (!fee) return null;
+  const amount =
+    "₦" +
+    (fee.amountKobo / 100).toLocaleString("en-NG", {
+      minimumFractionDigits: 2,
+    });
+  return (
+    <section
+      aria-label="Voice license payment"
+      style={{ display: "grid", gap: 12, marginTop: 16 }}
+    >
+      <strong>Commercial TTS · {amount}</strong>
+      {fee.paidAt ? (
+        <p>Paid {date(fee.paidAt)}</p>
+      ) : (
+        <>
+          <p>
+            Pay {take.participant} separately. Record the completed transfer
+            here. This action does not send money.
+          </p>
+          <label>
+            Unique transfer reference
+            <input
+              style={{
+                display: "block",
+                maxWidth: "100%",
+                width: "100%",
+                padding: 10,
+              }}
+              value={reference}
+              disabled={busy}
+              maxLength={128}
+              onChange={(e) => setReference(e.target.value)}
+            />
+          </label>
+          <button
+            disabled={
+              busy || !/^[A-Za-z0-9_.:-]{3,128}$/.test(reference.trim())
+            }
+            onClick={async () => {
+              if (
+                !window.confirm(
+                  "Confirm " +
+                    amount +
+                    " was paid to " +
+                    take.participant +
+                    " for " +
+                    line(take) +
+                    "?",
+                )
+              )
+                return;
+              setBusy(true);
+              setError("");
+              try {
+                const response = await post(
+                  "/api/v1/tts/fees/" + take.receiptId + "/paid",
+                  { reference: reference.trim(), amountKobo: fee.amountKobo },
+                );
+                if (!response.ok) throw Error();
+                await refresh();
+              } catch {
+                setError(
+                  "Could not verify payment. Refresh the queue and check the reference.",
+                );
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            Record completed payment
+          </button>
+          <Notice message={error} />
+        </>
+      )}
+    </section>
+  );
+}
 function Notice({ message }: { message: string }) {
   return message ? (
     <div className="notice" role="alert">
@@ -273,7 +362,9 @@ function Decision({
         <p>
           {take.title} · {line(take)}
         </p>
-        <strong lang="ig">{take.ig}</strong>
+        <strong lang={take.spokenLanguage ?? "ig-NG"}>
+          {take[prompt(take).field]}
+        </strong>
         {reject && (
           <label>
             Reason for rejection
@@ -316,7 +407,7 @@ function Decision({
 }
 export default function Studio() {
   const [library, setLibrary] = useState<Library | null>(null),
-    [writing, setWriting] = useState(false);
+    [room, setRoom] = useState<"takes" | "scripts" | "data">("takes");
   const [takes, setTakes] = useState<Take[] | null>(null),
     [auth, setAuth] = useState("loading"),
     [error, setError] = useState(""),
@@ -357,6 +448,7 @@ export default function Studio() {
     }
   }
   useEffect(() => {
+    if (location.hash === "#data") setRoom("data");
     void refresh();
   }, []);
   useEffect(() => {
@@ -388,13 +480,40 @@ export default function Studio() {
         )}
       </main>
     );
-  if (library && (library.role === "editor" || writing))
+  function navigate(next: "data" | "scripts" | "takes") {
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search + (next === "data" ? "#data" : ""),
+    );
+    setRoom(next);
+  }
+  const openData = () => navigate("data");
+  if (library?.role === "admin" && room === "data")
+    return (
+      <DataRoom
+        library={library}
+        signOut={signOut}
+        busy={busy}
+        error={error}
+        back={() => {
+          navigate("takes");
+          void refresh();
+        }}
+        scripts={() => {
+          navigate("scripts");
+          void refresh();
+        }}
+      />
+    );
+  if (library && (library.role === "editor" || room === "scripts"))
     return (
       <Scripts
+        openData={openData}
         library={library}
         setLibrary={setLibrary}
         back={() => {
-          setWriting(false);
+          navigate("takes");
           void refresh();
         }}
         refresh={refresh}
@@ -426,6 +545,7 @@ export default function Studio() {
       choice === "feedback" ? "Feedback saved" : line(t) + " " + t.status,
     );
     choose(null);
+    if (library?.role === "admin" && t.status === "approved") void refresh();
     if (filter === "pending")
       move(index + 1 < matches.length ? index + 1 : index - 1);
   }
@@ -434,7 +554,8 @@ export default function Studio() {
       <StudioHeader
         library={library}
         room="takes"
-        switchRoom={() => setWriting(true)}
+        switchRoom={() => setRoom("scripts")}
+        openData={openData}
         refresh={refresh}
         signOut={signOut}
         busy={busy}
@@ -512,7 +633,9 @@ export default function Studio() {
                 </span>
                 <span className="summary">
                   <b>{t.title}</b>
-                  <span lang="ig">{t.ig}</span>
+                  <span lang={t.spokenLanguage ?? "ig-NG"}>
+                    {t[prompt(t).field]}
+                  </span>
                   <small>
                     {line(t)} · {t.seconds.toFixed(1)}s
                     {filter === "all" ? " · " + filters[t.status] : ""}
@@ -577,16 +700,22 @@ export default function Studio() {
                   <section>
                     <h3>
                       <Languages />
-                      Igbo script
+                      {prompt(take).label} script
                     </h3>
-                    <div className="script" lang="ig">
-                      {take.ig}
+                    <div
+                      className="script"
+                      lang={take.spokenLanguage ?? "ig-NG"}
+                    >
+                      {take[prompt(take).field]}
                     </div>
                     <h3>
                       <TextAlignStart />
-                      English source
+                      {prompt(take).field === "ig"
+                        ? "Nigerian English"
+                        : "Igbo"}{" "}
+                      reference
                     </h3>
-                    <p>{take.en}</p>
+                    <p>{prompt(take).field === "ig" ? take.en : take.ig}</p>
                   </section>
                   <section>
                     <h3>
@@ -628,6 +757,13 @@ export default function Studio() {
                         {filters[take.status]} · {date(take.reviewedAt!)}
                       </h3>
                       {take.reason && <p>{take.reason}</p>}
+                      {library?.role === "admin" && take.ttsFee && (
+                        <Fee
+                          key={take.receiptId}
+                          take={take}
+                          refresh={refresh}
+                        />
+                      )}
                       {library?.role === "admin" &&
                         take.status === "rejected" && (
                           <button onClick={() => choose("feedback")}>

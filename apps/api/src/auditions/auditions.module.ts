@@ -1,3 +1,4 @@
+import { TtsController } from './tts.controller'
 import { ScriptsController } from './scripts.controller'
 import { ReviewsController } from './reviews.controller'
 import {
@@ -9,6 +10,7 @@ import {
   Module,
   Param,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common'
@@ -41,6 +43,19 @@ class AuditionsController {
     return this.service.push(session.user.id, body, false)
   }
 
+  @Get('voice-permissions')
+  @Header('Cache-Control', 'private, no-store')
+  voice(@Session() s: UserSession) {
+    return this.service.voice(s.user.id)
+  }
+
+  @Post('voice-permissions')
+  @HttpCode(200)
+  @Header('Cache-Control', 'private, no-store')
+  decide(@Session() s: UserSession, @Body() body: Record<string, unknown>) {
+    return this.service.voice(s.user.id, body ?? {})
+  }
+
   @Get('profile')
   profile(@Session() session: UserSession) {
     return this.service.profile(session.user.id)
@@ -71,11 +86,14 @@ class AuditionsController {
   }
 
   @Get('takes')
-  receipts(@Session() session: UserSession) {
+  @Header('Cache-Control', 'private, no-store')
+  receipts(@Session() session: UserSession, @Query('view') view?: string) {
+    if (view === 'progress') return this.service.progress(session.user.id)
     return this.service.receipts(session.user.id)
   }
 
-  @Post('takes')
+  // The new path prevents an older server silently storing English as Igbo.
+  @Post(['takes', 'spoken-takes'])
   @HttpCode(202)
   @UseInterceptors(
     FileInterceptor('file', {
@@ -102,7 +120,12 @@ class AuditionsController {
 }
 
 @Module({
-  controllers: [AuditionsController, ReviewsController, ScriptsController],
+  controllers: [
+    TtsController,
+    AuditionsController,
+    ReviewsController,
+    ScriptsController,
+  ],
   providers: [AuditionsService],
 })
 export class AuditionsModule {}

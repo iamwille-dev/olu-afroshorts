@@ -1,6 +1,18 @@
 # ÓLÚ Studio
 
-The Next.js review workspace lives at [ÓLÚ Studio](https://olu.afroshorts.tv/studio). Sign in with a Studio account. Actor sessions cannot access review routes. Choose a take to compare its performance with the Igbo script, English source and director’s note. Refresh the queue after new uploads. Approvals and rejections are final in the pilot. A rejection requires a reason. Decisions do not change earnings, release rights, or the original receipt.
+The Next.js review workspace lives at [ÓLÚ Studio](https://olu.afroshorts.tv/studio). Sign in with a Studio account. Actor sessions cannot access review routes. Choose a take to compare its performance with the script in the recorded language, the other language for reference and the director’s note. Refresh the queue after new uploads. Approvals and rejections are final in the pilot. A rejection requires a reason. Approving licensed audio accrues the listed fee. Decisions alone grant no training rights.
+
+## Recording data
+
+Admins can open [Data](https://olu.afroshorts.tv/studio#data) to inspect recording metadata and export filtered rows. The totals reflect the current filters across every page. Open a script title for receipt and audio details. Speaker codes are pseudonyms. Treat downloads as confidential.
+
+- **CSV** is UTF-8 with a header. In pandas, use `pd.read_csv(path, dtype={"lineId": "string", "packId": "string"}, encoding="utf-8-sig")`. Spreadsheet formula prefixes are escaped.
+- **Download notebook** creates a self-contained Jupyter file with the same selection. Open it locally and run all cells. Python 3 and pandas are required. The complete table is `df`, the eligible subset at export is `ready`, and per-speaker progress is `hours`. The five-hour target combines both languages. Speech duration includes silence. Written tone marks cannot establish spoken coverage.
+- The admin-only `GET /api/v1/tts/dataset` returns `asOf` and `rows`. The inventory includes rejected takes, retakes and video. Only currently eligible audio has prompt text. The fee column shows recorded payment status. No export includes media, account names, transfer references or access credentials.
+
+Downloads are point-in-time copies. Refresh the selection and export again for updated results. Never use the snapshot as permission to train. Follow the [live training and withdrawal checks](../../TTS-LICENSING.md#training-operations).
+
+To run an exported notebook on a computer with uv, open a terminal in its folder and run `uv run --with jupyterlab --with pandas jupyter lab`. Avoid uploading performer data to public notebook services.
 
 ## Admin access
 
@@ -22,9 +34,9 @@ Provision OLU_REVIEWER_EMAIL separately from the actor account. OLU_REVIEWER_PAS
 
 ## Editorial workflow
 
-1. Sign in as the editor. Choose **New audition**, enter the title, character, scene context and example rate per approved line. Optionally paste up to 50 English sentences, one per line. Use only material cleared for the pilot.
-2. Write the spoken Igbo yourself. Choose wording that fits the relationship and situation. Use the letter buttons to insert Igbo characters. Place the cursor after a vowel before adding a tone mark. Add a playable performance cue to each line.
-3. Reorder lines if needed. Drafts save automatically. **Performer preview** shows the scene and line in the mobile reading order. Complete all three fields on every line before sending for review.
+1. Sign in as the editor. Choose **New audition**, enter the title, character, scene context and example rate per approved recording in each language. Optionally paste up to 50 English sentences, one per line. Use only material cleared for the pilot.
+2. Write the spoken Igbo yourself and check that the Nigerian English reads naturally aloud. Choose wording that fits the relationship and situation. Use the letter buttons to insert Igbo characters. Place the cursor after a vowel before adding a tone mark. Add a playable performance cue to each line.
+3. Reorder lines if needed. Drafts save automatically. Switch languages in **Performer preview** to check both reading orders. Complete all three fields on every line before sending for review.
 4. A separate reviewer opens **Scripts**, reads each line and approves the script or requests changes with feedback. Returned scripts can be revised and resubmitted. The saved version protects concurrent changes.
 5. The editor refreshes the library, opens the approved version and chooses **Publish audition**. Publication makes the pack available to all onboarded pilot performers. Published versions are locked. Reopen Capture online and select **Available** to download the audition.
 

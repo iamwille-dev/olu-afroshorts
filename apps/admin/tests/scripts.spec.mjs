@@ -36,9 +36,9 @@ test("Igbo draft to language review, feedback, publication and mobile download",
   await click("Create audition");
   await expect(btn("Send for review")).toBeDisabled();
   await click("Add line");
-  await fill("English source", "Temporary");
+  await fill("Nigerian English", "Temporary");
   await click("Move up");
-  await expect(page.getByLabel("English source")).toHaveValue("Temporary");
+  await expect(page.getByLabel("Nigerian English")).toHaveValue("Temporary");
   await click("Delete line");
   await confirm("Delete line");
   await click("Previous line");
@@ -67,6 +67,8 @@ test("Igbo draft to language review, feedback, publication and mobile download",
   await page.screenshot({ path: test.info().outputPath("narrow.png") });
   await page.setViewportSize({ width: 1440, height: 900 });
   await click("Performer preview");
+  await page.getByLabel("Recording language").selectOption("en-NG");
+  await expect(page.locator(".phone h2")).toHaveText("Have you eaten today?");
   await expect(page.getByRole("dialog")).toContainText("Ị riela nri taa?");
   await click("Close");
   await page.reload();

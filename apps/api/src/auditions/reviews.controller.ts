@@ -1,3 +1,4 @@
+import { TtsStore } from './tts'
 import {
   BadRequestException,
   Body,
@@ -30,6 +31,7 @@ import { openStorage, type Recording } from './r2'
 type Receipt = Recording & {
   packId: string
   lineId: string
+  spokenLanguage?: string
   mode: 'video' | 'audio'
   receivedAt: string
 }
@@ -62,6 +64,7 @@ export class ReviewsController implements OnModuleInit, OnModuleDestroy {
     admin TEXT NOT NULL, previous TEXT NOT NULL, reason TEXT NOT NULL, editedAt TEXT NOT NULL
    );
   `)
+    TtsStore.initializeDecisions(this.db)
   }
   onModuleDestroy() {
     this.db.close()
@@ -74,9 +77,10 @@ export class ReviewsController implements OnModuleInit, OnModuleDestroy {
     const id = authorize(session)
     return this.db
       .prepare(
-        `SELECT r.response,r.metadata,r.account,c.manifest,d.status,d.reason,d.reviewedAt
+        `SELECT r.response,r.metadata,r.account,c.manifest,d.status,d.reason,d.reviewedAt,f.amountKobo,f.paidAt
    FROM receipts r JOIN claims c USING(account,packId)
    LEFT JOIN decisions d ON d.receiptId=${receiptId}
+   LEFT JOIN tts_fees f ON f.receiptId=d.receiptId
    WHERE r.account<>? ORDER BY r.rowid DESC`,
       )
       .all(id)
@@ -90,6 +94,7 @@ export class ReviewsController implements OnModuleInit, OnModuleDestroy {
           title: pack.title,
           role: pack.role,
           lineId: r.lineId,
+          spokenLanguage: r.spokenLanguage ?? 'ig-NG',
           ig: line.ig,
           en: line.en,
           direction: line.direction,
@@ -97,6 +102,9 @@ export class ReviewsController implements OnModuleInit, OnModuleDestroy {
           receivedAt: r.receivedAt,
           seconds: JSON.parse(String(row.metadata)).seconds,
           bytes: r.bytes,
+          ...(isAdmin(id) && row.amountKobo
+            ? { ttsFee: { amountKobo: row.amountKobo, paidAt: row.paidAt } }
+            : {}),
           participant:
             'Speaker ' +
             createHash('sha256')
