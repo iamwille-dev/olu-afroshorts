@@ -92,3 +92,11 @@ Verify delivery separately on a signed-in Android device. Confirm a decision ale
 ## Delivery queue
 
 Publication creates a delivery job for each registered device. Approval and rejection target only the submitter's devices. Review notes appear in alert previews and may be visible on the lock screen depending on iOS settings. Each notification carries `kind` and `packId`, plus `receiptId` and `lineId` for decisions. Long feedback may be shortened to fit the alert. Use the authenticated dashboard for the full text. SQLite enqueues jobs within the Studio transaction. The sender retries transient failures for up to 24 hours and removes invalid devices. Queued jobs expire even if the API was offline or awaiting a key when created. Monitor queue counts and age without logging tokens or feedback.
+
+## Performer invitations
+
+Studio admins can open **Users** to create performer accounts and reset passwords. The API accepts `GET /api/v1/users`, `POST /api/v1/users` with `name` and `email`, and `POST /api/v1/users/:id/reset-password`. The list includes invited performers and active file-provisioned performers. Studio, owner, withdrawn and social accounts are excluded. Keep Studio invitations separate from the pilot file. Removing a pilot file entry only withdraws file-provisioned accounts.
+
+Use Afroshorts’ `AWS_SES_ACCESS_KEY`, `AWS_SES_SECRET_KEY`, `AWS_SES_REGION` and `EMAIL_FROM` in the API environment. For Coolify, put those four dotenv entries in `/srv/olu/private/ses.env` with mode 0600 and ownership matching the API user. Compose mounts it read-only at `OLU_SES_FILE`. Restart the API after configuration changes. Demo mode disables email even when keys are available.
+
+SES acceptance triggers account creation or password replacement and session revocation. It does not guarantee inbox delivery. If an address bounces, verify it before resetting the password. Passwords are sent in plain text by email and remain valid until changed. Only the hash is stored in the auth database.

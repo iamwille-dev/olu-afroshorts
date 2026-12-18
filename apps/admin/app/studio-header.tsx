@@ -1,4 +1,5 @@
 import {
+  Users,
   Table2,
   Clapperboard,
   LogOut,
@@ -17,7 +18,8 @@ export function Logo() {
 
 type Props = {
   library: Library | null;
-  room: "takes" | "scripts" | "data";
+  room: "takes" | "scripts" | "data" | "users";
+  openUsers: () => void;
   openData?: () => void;
   openScripts?: () => void;
   switchRoom: () => void;
@@ -31,6 +33,7 @@ export function StudioHeader({
   room,
   switchRoom,
   openData,
+  openUsers,
   openScripts,
   refresh,
   signOut,
@@ -41,11 +44,13 @@ export function StudioHeader({
     (s) => s.status === "submitted",
   ).length;
   const refreshLabel =
-    room === "data"
-      ? "Refresh data"
-      : room === "takes"
-        ? "Refresh queue"
-        : "Refresh scripts";
+    room === "users"
+      ? "Refresh users"
+      : room === "data"
+        ? "Refresh data"
+        : room === "takes"
+          ? "Refresh queue"
+          : "Refresh scripts";
 
   return (
     <header className="studio-header">
@@ -85,6 +90,18 @@ export function StudioHeader({
               <button className="data-link" onClick={openData}>
                 <Table2 />
                 Data
+              </button>
+            ))}
+          {role === "admin" &&
+            (room === "users" ? (
+              <span aria-current="page">
+                <Users />
+                Users
+              </span>
+            ) : (
+              <button className="data-link" onClick={openUsers}>
+                <Users />
+                Users
               </button>
             ))}
         </div>

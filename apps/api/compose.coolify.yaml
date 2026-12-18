@@ -7,6 +7,7 @@ services:
       BETTER_AUTH_URL: https://olu.iamwille.xyz
       TRUSTED_ORIGINS: https://olu.afroshorts.tv
       OLU_TTS_LICENSE: tts-1
+      OLU_SES_FILE: /run/olu/ses.env
       OLU_ADMIN_EMAIL: admin@olu.afroshorts.tv
       OLU_ADMIN_PASSWORD_FILE: /run/olu/admin-password
       OLU_EDITOR_EMAIL: editor@olu.afroshorts.tv

@@ -1,4 +1,6 @@
 import 'reflect-metadata';
+import { Users } from './users';
+import { UsersController } from './users.controller';
 import type { Request } from 'express';
 import { AuditionsModule } from './auditions/auditions.module';
 import { Controller, Get, Module } from '@nestjs/common';
@@ -27,13 +29,14 @@ class ApiController {
 }
 
 async function bootstrap() {
-  const auth = await initAuth();
+  const { auth, users } = await initAuth();
   @Module({
     imports: [
       AuditionsModule,
       AuthModule.forRoot({ auth, bodyParser: { json: { limit: '300kb' } } }),
     ],
-    controllers: [ApiController],
+    providers: [{ provide: Users, useValue: users }],
+    controllers: [ApiController, UsersController],
   })
   class AppModule {}
   const app = await NestFactory.create(AppModule, { bodyParser: false });

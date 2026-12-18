@@ -69,6 +69,7 @@ export type Library = {
 type Props = {
   library: Library;
   setLibrary: (l: Library) => void;
+  openUsers: () => void;
   back: () => void;
   openData: () => void;
   refresh: () => Promise<void>;
@@ -297,6 +298,7 @@ export function Scripts({
   error,
   refresh,
   signOut,
+  openUsers,
   back,
   openData,
 }: Props) {
@@ -340,6 +342,7 @@ export function Scripts({
   return (
     <main className="scripts">
       <StudioHeader
+        openUsers={openUsers}
         library={library}
         room="scripts"
         switchRoom={back}

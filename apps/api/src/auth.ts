@@ -1,3 +1,4 @@
+import { Users } from "./users";
 import { expo } from "@better-auth/expo";
 import { APIError } from "better-auth/api";
 import { betterAuth } from "better-auth";
@@ -289,13 +290,13 @@ export async function initAuth() {
   editorId = editor
     ? await provision("editor", editor, process.env.OLU_EDITOR_PASSWORD_FILE)
     : undefined;
-  if (!demo) {
-    // Only provision new identities. Never attach a password to an existing
-    // social, owner or Studio account, even after configuration changes.
-    database.exec(`CREATE TABLE IF NOT EXISTS pilot_performers(
+  database.exec(`CREATE TABLE IF NOT EXISTS pilot_performers(
       userId TEXT PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE,
       email TEXT NOT NULL UNIQUE
     )`);
+  if (!demo) {
+    // Only provision new identities. Never attach a password to an existing
+    // social, owner or Studio account, even after configuration changes.
     const managed = new Map<string, string>();
     for (const row of database
       .prepare("SELECT * FROM pilot_performers")
@@ -328,5 +329,12 @@ export async function initAuth() {
     for (const id of withdrawn) revoke.run(id);
   }
   revoked = withdrawn;
-  return auth;
+  const users = new Users(
+    database,
+    (await auth.$context).password.hash,
+    invitees,
+    withdrawn,
+    demo,
+  );
+  return { auth, users };
 }

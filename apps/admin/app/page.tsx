@@ -1,4 +1,5 @@
 "use client";
+import { UsersRoom } from "./users";
 import { DataRoom } from "./data-room";
 import { Scripts, type Library } from "./scripts";
 import { Logo, StudioHeader } from "./studio-header";
@@ -407,7 +408,7 @@ function Decision({
 }
 export default function Studio() {
   const [library, setLibrary] = useState<Library | null>(null),
-    [room, setRoom] = useState<"takes" | "scripts" | "data">("takes");
+    [room, setRoom] = useState<"takes" | "scripts" | "data" | "users">("takes");
   const [takes, setTakes] = useState<Take[] | null>(null),
     [auth, setAuth] = useState("loading"),
     [error, setError] = useState(""),
@@ -448,6 +449,7 @@ export default function Studio() {
     }
   }
   useEffect(() => {
+    if (location.hash === "#users") setRoom("users");
     if (location.hash === "#data") setRoom("data");
     void refresh();
   }, []);
@@ -480,18 +482,35 @@ export default function Studio() {
         )}
       </main>
     );
-  function navigate(next: "data" | "scripts" | "takes") {
+  function navigate(next: "users" | "data" | "scripts" | "takes") {
     history.replaceState(
       history.state,
       "",
-      location.pathname + location.search + (next === "data" ? "#data" : ""),
+      location.pathname +
+        location.search +
+        (next === "data" || next === "users" ? "#" + next : ""),
     );
     setRoom(next);
   }
+  const openUsers = () => navigate("users");
   const openData = () => navigate("data");
+  if (library?.role === "admin" && room === "users")
+    return (
+      <UsersRoom
+        library={library}
+        busy={busy}
+        error={error}
+        signOut={signOut}
+        navigate={(next) => {
+          navigate(next);
+          if (next === "takes" || next === "scripts") void refresh();
+        }}
+      />
+    );
   if (library?.role === "admin" && room === "data")
     return (
       <DataRoom
+        openUsers={openUsers}
         library={library}
         signOut={signOut}
         busy={busy}
@@ -510,6 +529,7 @@ export default function Studio() {
     return (
       <Scripts
         openData={openData}
+        openUsers={openUsers}
         library={library}
         setLibrary={setLibrary}
         back={() => {
@@ -556,6 +576,7 @@ export default function Studio() {
         room="takes"
         switchRoom={() => setRoom("scripts")}
         openData={openData}
+        openUsers={openUsers}
         refresh={refresh}
         signOut={signOut}
         busy={busy}

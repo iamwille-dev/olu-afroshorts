@@ -80,6 +80,7 @@ function selectRows(
 }
 type Props = {
   library: Library;
+  openUsers: () => void;
   back: () => void;
   scripts: () => void;
   signOut: () => void;
@@ -88,6 +89,7 @@ type Props = {
 };
 export function DataRoom({
   library,
+  openUsers,
   back,
   scripts,
   signOut,
@@ -204,6 +206,7 @@ export function DataRoom({
   return (
     <main>
       <StudioHeader
+        openUsers={openUsers}
         library={library}
         room="data"
         switchRoom={back}
