@@ -1,0 +1,52 @@
+services:
+  api:
+    image: olu-api:admin-1
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      BETTER_AUTH_URL: https://olu.iamwille.xyz
+      TRUSTED_ORIGINS: https://olu.afroshorts.tv
+      OLU_ADMIN_EMAIL: admin@olu.afroshorts.tv
+      OLU_ADMIN_PASSWORD_FILE: /run/olu/admin-password
+      OLU_EDITOR_EMAIL: editor@olu.afroshorts.tv
+      OLU_EDITOR_PASSWORD_FILE: /run/olu/editor-password
+      OLU_REVIEWER_EMAIL: reviewer@olu.afroshorts.tv
+      OLU_REVIEWER_PASSWORD_FILE: /run/olu/reviewer-password
+      OLU_APNS_KEY_FILE: /run/olu/AuthKey_UH7ZFMKG36.p8
+      OLU_APNS_KEY_ID: UH7ZFMKG36
+      OLU_APNS_PRODUCTION_TEAM_ID: UVJ2MX5W54
+      OLU_APNS_PRODUCTION_TOPIC: com.afroshorts.olu.ios
+      OLU_APNS_PRODUCTION_KEY_FILE: /run/olu/AuthKey_L75253UJ2V.p8
+      OLU_APNS_PRODUCTION_KEY_ID: L75253UJ2V
+      OLU_PERFORMERS_FILE: /run/olu/performers.json
+      OLU_FCM_CREDENTIALS_FILE: /run/olu/olu-fcm.json
+      OLU_APNS_TEAM_ID: 2SA2JT62L5
+      OLU_R2_CONFIG_FILE: /run/olu/r2.json
+      OLU_SECRET_FILE: /run/olu/auth-secret
+      OLU_OWNER_EMAIL: pilot@olu.iamwille.xyz
+      OLU_OWNER_PASSWORD_FILE: /run/olu/password
+    expose:
+      - "4100"
+    volumes:
+      - /srv/olu/data:/data
+      - /srv/olu/private:/run/olu:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 160
+  studio:
+    image: olu-studio:admin-1
+    pull_policy: never
+    restart: unless-stopped
+    expose:
+      - "3000"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.olu-studio.entrypoints: http
+      traefik.http.routers.olu-studio.rule: "Host(`olu.iamwille.xyz`) && (Path(`/studio`) || PathPrefix(`/studio/`))"
+      traefik.http.routers.olu-studio.service: olu-studio
+      traefik.http.services.olu-studio.loadbalancer.server.port: "3000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 160

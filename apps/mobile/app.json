@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "ÓLÚ",
+    "slug": "olu-capture",
+    "icon": "./assets/icon.png",
+    "primaryColor": "#018D57",
+    "scheme": "olu",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.afroshorts.olu.ios",
+      "appleTeamId": "UVJ2MX5W54"
+    },
+    "android": {
+      "package": "com.afroshorts.olu",
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "versionCode": 2,
+      "googleServicesFile": "./google-services.json",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Use the camera to record a take.",
+          "microphonePermission": "Record speech for your audition."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Record your audition line."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-video",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "auditions",
+          "icon": "./assets/notification.png",
+          "color": "#018D57"
+        }
+      ],
+      "./scripts/with-android-release.js"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+import { DatabaseSync } from 'node:sqlite';
+import assert from 'node:assert/strict';
+import { fork } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+test(
+  'Script authoring, independent approval and mobile publication',
+  { timeout: 30000 },
+  async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'olu-http-'));
+    const child = fork('dist/main.js', {
+      env: {
+        PATH: process.env.PATH,
+        OLU_DEMO: '1',
+        DATA_DIR: dir,
+        PORT: '0',
+        TRUSTED_ORIGINS: 'https://studio.test',
+        BETTER_AUTH_URL: 'http://localhost:4100',
+      },
+      stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
+    });
+    t.after(async () => {
+      if (child.exitCode === null) {
+        const exit = once(child, 'exit');
+        child.kill();
+        await exit;
+      }
+      rmSync(dir, { recursive: true, force: true });
+    });
+    const [{ url }] = await once(child, 'message', {
+      signal: AbortSignal.timeout(10000),
+    });
+    const api = url + '/api/v1/auditions';
+    const request = async (path, status, opts = {}) => {
+      const res = await fetch(path, opts);
+      assert.equal(res.status, status, path);
+      return res;
+    };
+    const post = (body, headers = {}) => ({
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'expo-origin': 'olu://',
+        ...headers,
+      },
+      body: JSON.stringify(body),
+    });
+    const base = url + '/api/v1/scripts';
+    const origin = 'https://studio.test';
+    async function login(name) {
+      const r = await request(
+        url + '/api/auth/sign-in/email',
+        200,
+        post(
+          { email: name + '@olu.test', password: 'OluDemo2026!' },
+          { origin },
+        ),
+      );
+      return { origin, cookie: r.headers.get('set-cookie').split(';')[0] };
+    }
+    const actor = await login('actor'),
+      editor = await login('editor'),
+      reviewer = await login('reviewer');
+    const get = async (path, headers) =>
+      (await request(path, 200, { headers })).json();
+    const write = async (path, body, headers, status = 201) =>
+      (await request(base + path, status, post(body, headers))).json();
+    await request(
+      api + '/profile',
+      201,
+      post(
+        { language: 'ig', adult: true, accepted: true, termsVersion: '1' },
+        actor,
+      ),
+    );
+    const packs = () => get(api + '/packs', actor);
+    const before = await packs();
+    const old = await request(
+      api + '/packs/mother/claim',
+      201,
+      post({}, actor),
+    );
+    const oldPack = await old.json();
+    await request(base, 401);
+    await request(base, 403, { headers: actor });
+    await request(url + '/api/v1/reviews', 403, { headers: editor });
+    await write('', {}, actor, 403);
+    await write('', {}, reviewer, 403);
+    await write('', {}, { ...editor, origin: 'https://fake.test' }, 403);
+    const draft = await write('', { title: 'Homecoming' }, editor);
+    const path = '/' + draft.id;
+    assert.equal(draft.version, 1);
+    assert.deepEqual(await get(base, editor), {
+      role: 'editor',
+      scripts: [draft],
+    });
+    assert.deepEqual(await get(base, reviewer), {
+      role: 'reviewer',
+      scripts: [],
+    });
+    await write(path + '/submit', { version: 1 }, editor, 400);
+    await write(path, { version: 1, rateKobo: -100 }, editor, 400);
+    await write(path, { version: 1, lines: Array(51).fill({}) }, editor, 400);
+    await request(api + '/packs' + path + '/claim', 404, post({}, actor));
+    const lines = [
+      { en: 'Are you home?', ig: 'Ị lọtala?', direction: 'Sound relieved.' },
+      { en: 'Have you eaten?', ig: 'Ị riela nri?', direction: 'Ask gently.' },
+    ];
+    const body = {
+      version: 1,
+      lines,
+      description: 'Someone arrives late.',
+      role: 'Father',
+      rateKobo: 20000,
+    };
+    const attempts = await Promise.all(
+      [1, 2].map(() =>
+        fetch(base + path, post(body, editor)).then((r) => r.status),
+      ),
+    );
+    assert.deepEqual(attempts.sort(), [201, 409]);
+    const submitted = await write(path + '/submit', { version: 2 }, editor);
+    assert.equal(submitted.status, 'submitted');
+    assert.deepEqual((await get(base, reviewer)).scripts, [submitted]);
+    await write(path + '/approve', { version: 3 }, editor, 403);
+    await write(path + '/publish', { version: 3 }, editor, 409);
+    await write(
+      path + '/return',
+      { version: 3, feedback: '   ' },
+      reviewer,
+      400,
+    );
+    const feedback = 'Soften the last line.';
+    const changes = await write(
+      path + '/return',
+      { version: 3, feedback },
+      reviewer,
+    );
+    assert.equal(changes.feedback, feedback);
+    assert.equal(changes.status, 'changes');
+    lines[1].direction = 'Lower your voice.';
+    await write(path, { version: 4, lines }, editor);
+    await write(path + '/submit', { version: 5 }, editor);
+    await write(path + '/approve', { version: 3 }, reviewer, 409);
+    const approved = await write(path + '/approve', { version: 6 }, reviewer);
+    assert.equal(approved.status, 'approved');
+    await write(path, { version: 7, title: 'unreviewed' }, editor, 409);
+    await write(path + '/publish', { version: 7 }, reviewer, 403);
+    assert.deepEqual(await packs(), before);
+    const published = await write(path + '/publish', { version: 7 }, editor);
+    assert.equal(published.status, 'published');
+    await write(path + '/publish', { version: 7 }, editor, 409);
+    const [added, ...rest] = await packs();
+    assert.deepEqual(rest, before);
+    assert.deepEqual(added, {
+      id: draft.id,
+      title: draft.title,
+      description: body.description,
+      role: body.role,
+      rateKobo: body.rateKobo,
+      lines: lines.map((l, i) => ({ ...l, id: String(i + 1) })),
+    });
+    const claim = async (id) =>
+      (
+        await request(api + '/packs/' + id + '/claim', 201, post({}, actor))
+      ).json();
+    assert.deepEqual(await claim(draft.id), added);
+    assert.deepEqual(await claim('mother'), oldPack);
+    const db = new DatabaseSync(join(dir, 'auditions', 'auditions.sqlite'), {
+      readOnly: true,
+    });
+    const snapshots = db
+      .prepare('SELECT snapshot FROM script_versions ORDER BY version')
+      .all();
+    assert.equal(snapshots.length, 8);
+    assert.deepEqual(JSON.parse(snapshots[0].snapshot), draft);
+    db.close();
+
+    const admin = await login('admin');
+    const shared = await write('', { title: 'Shared draft' }, editor);
+    const library = await get(base, admin);
+    assert.equal(library.role, 'admin');
+    assert.deepEqual(library.scripts[0], shared);
+    await write('/' + shared.id, body, admin);
+    await write('/' + shared.id + '/submit', { version: 2 }, editor);
+    await write('/' + shared.id + '/approve', { version: 3 }, admin);
+    await write('/' + shared.id + '/publish', { version: 4 }, admin);
+    await write('/' + shared.id, { version: 5 }, admin, 409);
+    const own = await write('', { ...body, title: 'Admin draft' }, admin);
+    await write('/' + own.id, body, editor, 403);
+    await write('/' + own.id + '/submit', { version: 1 }, admin);
+    await write('/' + own.id + '/approve', { version: 2 }, admin);
+  },
+);

@@ -1,0 +1,1370 @@
+[
+  {
+    "title": "Breakfast for the road",
+    "role": "Older sibling",
+    "description": "Your younger brother is rushing to catch a bus. You want him to eat something without starting another argument.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "You’re up early.",
+        "ig": "",
+        "direction": "Sound surprised to see him in the kitchen."
+      },
+      {
+        "en": "Is that your bus calling already?",
+        "ig": "",
+        "direction": "Glance at the ringing phone."
+      },
+      {
+        "en": "The tea is ready.",
+        "ig": "",
+        "direction": "Offer a quick solution."
+      },
+      {
+        "en": "No sugar today?",
+        "ig": "",
+        "direction": "Check his preference."
+      },
+      {
+        "en": "I left your cup beside the kettle.",
+        "ig": "",
+        "direction": "Point him towards it."
+      },
+      {
+        "en": "Here, take half.",
+        "ig": "",
+        "direction": "Break your bread in two."
+      },
+      {
+        "en": "You can eat the rest when you get to the park.",
+        "ig": "",
+        "direction": "Make it sound easy."
+      },
+      {
+        "en": "Which bag is yours?",
+        "ig": "",
+        "direction": "Look between two bags."
+      },
+      {
+        "en": "If you put the bottle on its side, the water will leak all over your shirts.",
+        "ig": "",
+        "direction": "Warn him quietly as he packs."
+      },
+      {
+        "en": "Safe journey.",
+        "ig": "",
+        "direction": "Let him go without fuss."
+      }
+    ]
+  },
+  {
+    "title": "The last basket of tomatoes",
+    "role": "Regular customer",
+    "description": "You buy from the same trader every Saturday. Today you need ripe tomatoes for stew and firm ones for later in the week.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Good morning, Madam.",
+        "ig": "",
+        "direction": "Greet a familiar older trader with respect."
+      },
+      {
+        "en": "How is business?",
+        "ig": "",
+        "direction": "Leave space for her reply."
+      },
+      {
+        "en": "How much for this basket?",
+        "ig": "",
+        "direction": "Indicate the one nearest you."
+      },
+      {
+        "en": "All of it?",
+        "ig": "",
+        "direction": "Check what the price covers."
+      },
+      {
+        "en": "These ones are quite soft.",
+        "ig": "",
+        "direction": "Press one gently."
+      },
+      {
+        "en": "I’m cooking some of them today.",
+        "ig": "",
+        "direction": "Think through the quantity."
+      },
+      {
+        "en": "Could you replace the ones at the bottom with a few that are still green?",
+        "ig": "",
+        "direction": "Ask for a small favour."
+      },
+      {
+        "en": "Leave the pepper out.",
+        "ig": "",
+        "direction": "Catch her before she adds it."
+      },
+      {
+        "en": "I have two thousand naira in cash and I can transfer the balance.",
+        "ig": "",
+        "direction": "Offer a practical arrangement."
+      },
+      {
+        "en": "See you next Saturday.",
+        "ig": "",
+        "direction": "End on a familiar note."
+      }
+    ]
+  },
+  {
+    "title": "Finding the blue gate",
+    "role": "Host",
+    "description": "Your aunt is visiting your new flat in Enugu for the first time. She calls from the wrong end of the street.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Where are you now?",
+        "ig": "",
+        "direction": "Listen over the street noise."
+      },
+      {
+        "en": "Can you see a bakery?",
+        "ig": "",
+        "direction": "Check for a landmark."
+      },
+      {
+        "en": "That’s the old one.",
+        "ig": "",
+        "direction": "Recognize the mix-up."
+      },
+      {
+        "en": "Stay there, please.",
+        "ig": "",
+        "direction": "Be polite but clear."
+      },
+      {
+        "en": "Which way are you facing?",
+        "ig": "",
+        "direction": "Picture her position."
+      },
+      {
+        "en": "Turn towards the school.",
+        "ig": "",
+        "direction": "Speak slowly."
+      },
+      {
+        "en": "There’s a narrow road between the school fence and the woman selling fruit.",
+        "ig": "",
+        "direction": "Help her spot the gap."
+      },
+      {
+        "en": "Take that road.",
+        "ig": "",
+        "direction": "Confirm her choice."
+      },
+      {
+        "en": "Our gate is the second blue one on your left after you pass the barber’s shop.",
+        "ig": "",
+        "direction": "Stress the second gate."
+      },
+      {
+        "en": "I can see you!",
+        "ig": "",
+        "direction": "Switch from phone voice to calling across the road."
+      }
+    ]
+  },
+  {
+    "title": "A dress for Saturday",
+    "role": "Tailor",
+    "description": "A longtime customer tries on a dress for her sister’s wedding. She needs to be able to move comfortably.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "How does it feel?",
+        "ig": "",
+        "direction": "Invite an honest answer."
+      },
+      {
+        "en": "Raise both arms.",
+        "ig": "",
+        "direction": "Demonstrate the movement."
+      },
+      {
+        "en": "Too tight?",
+        "ig": "",
+        "direction": "Watch her shoulders."
+      },
+      {
+        "en": "I can let it out a little.",
+        "ig": "",
+        "direction": "Reassure her."
+      },
+      {
+        "en": "Try sitting down in it.",
+        "ig": "",
+        "direction": "Give her room."
+      },
+      {
+        "en": "Where would you like the pocket?",
+        "ig": "",
+        "direction": "Offer a choice."
+      },
+      {
+        "en": "I kept some of the fabric in case you wanted a matching scarf.",
+        "ig": "",
+        "direction": "Bring out the leftover cloth."
+      },
+      {
+        "en": "Keep those shoes on.",
+        "ig": "",
+        "direction": "Prepare to check the hem."
+      },
+      {
+        "en": "If we make it any longer, you’ll be stepping on it when you dance.",
+        "ig": "",
+        "direction": "Tease her gently."
+      },
+      {
+        "en": "Friday afternoon is fine.",
+        "ig": "",
+        "direction": "Agree on collection."
+      }
+    ]
+  },
+  {
+    "title": "The water is back",
+    "role": "Neighbour",
+    "description": "The tap in your shared compound has started running after two dry days. You and the next-door neighbour take turns filling containers.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "It’s running!",
+        "ig": "",
+        "direction": "Call towards the next doorway."
+      },
+      {
+        "en": "Bring your buckets.",
+        "ig": "",
+        "direction": "Keep the call friendly."
+      },
+      {
+        "en": "Is this one clean?",
+        "ig": "",
+        "direction": "Check before filling it."
+      },
+      {
+        "en": "Let the first bit run out.",
+        "ig": "",
+        "direction": "Notice the colour."
+      },
+      {
+        "en": "It’s clear now.",
+        "ig": "",
+        "direction": "Look closely at the stream."
+      },
+      {
+        "en": "You go first.",
+        "ig": "",
+        "direction": "Step aside."
+      },
+      {
+        "en": "I’ve already filled the big drum behind the kitchen.",
+        "ig": "",
+        "direction": "Explain why you can wait."
+      },
+      {
+        "en": "Whose lid is this?",
+        "ig": "",
+        "direction": "Hold it up."
+      },
+      {
+        "en": "When you finish with the hose, please pass it over the wall to Chika.",
+        "ig": "",
+        "direction": "Make the handover clear."
+      },
+      {
+        "en": "There goes the pressure again.",
+        "ig": "",
+        "direction": "Let the words trail off as the stream slows."
+      }
+    ]
+  },
+  {
+    "title": "A shift to swap",
+    "role": "Shop assistant",
+    "description": "You need a colleague to cover the start of your Friday shift so you can attend your daughter’s school event.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Are you free on Friday?",
+        "ig": "",
+        "direction": "Test the waters."
+      },
+      {
+        "en": "Just the morning.",
+        "ig": "",
+        "direction": "Narrow the request."
+      },
+      {
+        "en": "My daughter is reading at assembly.",
+        "ig": "",
+        "direction": "Let a little pride through."
+      },
+      {
+        "en": "She’s been practising all week.",
+        "ig": "",
+        "direction": "Smile at the thought."
+      },
+      {
+        "en": "Could you open the shop for me?",
+        "ig": "",
+        "direction": "Ask directly."
+      },
+      {
+        "en": "I’ll be back by ten.",
+        "ig": "",
+        "direction": "Give a firm time."
+      },
+      {
+        "en": "I can take your Saturday shift if that makes things easier for you.",
+        "ig": "",
+        "direction": "Make a fair offer."
+      },
+      {
+        "en": "Both days?",
+        "ig": "",
+        "direction": "Check what they mean."
+      },
+      {
+        "en": "Let me check the roster before I promise you the whole weekend.",
+        "ig": "",
+        "direction": "Slow down as you reconsider."
+      },
+      {
+        "en": "We have a deal.",
+        "ig": "",
+        "direction": "Close warmly."
+      }
+    ]
+  },
+  {
+    "title": "A parcel for Amaka",
+    "role": "Parcel clerk",
+    "description": "Two parcels have arrived under similar names. A customer at the counter is collecting one for his sister.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Who sent you?",
+        "ig": "",
+        "direction": "Ask in a routine tone."
+      },
+      {
+        "en": "Amaka or Amara?",
+        "ig": "",
+        "direction": "Give the names equal weight."
+      },
+      {
+        "en": "What’s her surname?",
+        "ig": "",
+        "direction": "Wait for the spelling."
+      },
+      {
+        "en": "I have two here.",
+        "ig": "",
+        "direction": "Explain the delay."
+      },
+      {
+        "en": "Can I see the pickup code?",
+        "ig": "",
+        "direction": "Ask courteously."
+      },
+      {
+        "en": "Please read the last four digits again.",
+        "ig": "",
+        "direction": "Listen closely."
+      },
+      {
+        "en": "Zero, six, three, nine?",
+        "ig": "",
+        "direction": "Check each digit separately."
+      },
+      {
+        "en": "That’s the smaller box.",
+        "ig": "",
+        "direction": "Locate it on the shelf."
+      },
+      {
+        "en": "Please ask your sister to call us if the seal is broken when she gets it.",
+        "ig": "",
+        "direction": "Make the condition clear."
+      },
+      {
+        "en": "Sign here, please.",
+        "ig": "",
+        "direction": "Slide the book across."
+      }
+    ]
+  },
+  {
+    "title": "Saving seats at the hall",
+    "role": "Family volunteer",
+    "description": "Guests are arriving for your uncle’s retirement party. Your cousin is helping you seat the family before the speeches.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "How many chairs are left?",
+        "ig": "",
+        "direction": "Count along with your cousin."
+      },
+      {
+        "en": "Only six?",
+        "ig": "",
+        "direction": "Recheck the number."
+      },
+      {
+        "en": "Save two for Grandma and her friend.",
+        "ig": "",
+        "direction": "Give a quiet instruction."
+      },
+      {
+        "en": "They’re almost here.",
+        "ig": "",
+        "direction": "Reassure your cousin."
+      },
+      {
+        "en": "Move this one closer.",
+        "ig": "",
+        "direction": "Indicate the gap."
+      },
+      {
+        "en": "Can she see the stage from there?",
+        "ig": "",
+        "direction": "Look along the row."
+      },
+      {
+        "en": "Let’s leave enough space for her to get through with her walking stick.",
+        "ig": "",
+        "direction": "Picture the route."
+      },
+      {
+        "en": "Here they come.",
+        "ig": "",
+        "direction": "Lower your voice."
+      },
+      {
+        "en": "Please take their bags while I show them where we’re sitting.",
+        "ig": "",
+        "direction": "Divide the tasks quickly."
+      },
+      {
+        "en": "Welcome, Grandma!",
+        "ig": "",
+        "direction": "Turn and greet her warmly."
+      }
+    ]
+  },
+  {
+    "title": "A voice note that cut off",
+    "role": "Friend",
+    "description": "Your friend is trying to send directions to a rehearsal through WhatsApp. The connection keeps dropping. Use casual speech and keep app names recognizable.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "I got your message.",
+        "ig": "",
+        "direction": "Start a voice note."
+      },
+      {
+        "en": "It cuts off halfway.",
+        "ig": "",
+        "direction": "Keep it matter-of-fact."
+      },
+      {
+        "en": "Did you say Tuesday?",
+        "ig": "",
+        "direction": "Check the day."
+      },
+      {
+        "en": "I heard the time clearly.",
+        "ig": "",
+        "direction": "Reassure your friend."
+      },
+      {
+        "en": "What’s the name of the hall?",
+        "ig": "",
+        "direction": "Ask for the missing detail."
+      },
+      {
+        "en": "Send me the location on WhatsApp.",
+        "ig": "",
+        "direction": "Suggest a shortcut."
+      },
+      {
+        "en": "A screenshot will do.",
+        "ig": "",
+        "direction": "Sound flexible."
+      },
+      {
+        "en": "My data is almost gone.",
+        "ig": "",
+        "direction": "Explain in a lower voice."
+      },
+      {
+        "en": "If I go offline before you send it, just leave the address with Uche.",
+        "ig": "",
+        "direction": "Give a backup plan."
+      },
+      {
+        "en": "Talk later.",
+        "ig": "",
+        "direction": "End the recording casually."
+      }
+    ]
+  },
+  {
+    "title": "Soup for tomorrow",
+    "role": "Adult grandchild",
+    "description": "Your grandmother is teaching you her recipe over the phone. Your hands are busy and you’re trying to remember the order.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "I’m ready.",
+        "ig": "",
+        "direction": "Settle in to listen."
+      },
+      {
+        "en": "Which pot should I use?",
+        "ig": "",
+        "direction": "Compare two sizes."
+      },
+      {
+        "en": "The bigger one?",
+        "ig": "",
+        "direction": "Check her choice."
+      },
+      {
+        "en": "I’ve washed the leaves twice.",
+        "ig": "",
+        "direction": "Report your progress."
+      },
+      {
+        "en": "Do I cut them now?",
+        "ig": "",
+        "direction": "Pause with the knife still down."
+      },
+      {
+        "en": "Wait, let me write that down.",
+        "ig": "",
+        "direction": "Interrupt respectfully."
+      },
+      {
+        "en": "How will I know when the meat is soft enough to add the stockfish?",
+        "ig": "",
+        "direction": "Ask as a beginner."
+      },
+      {
+        "en": "I remember that smell.",
+        "ig": "",
+        "direction": "Let the memory arrive."
+      },
+      {
+        "en": "Whenever you made this soup on Sundays, I used to follow you around with my plate.",
+        "ig": "",
+        "direction": "Share a fond detail."
+      },
+      {
+        "en": "Save me some?",
+        "ig": "",
+        "direction": "Playfully quote your younger self."
+      }
+    ]
+  },
+  {
+    "title": "The unexpected visitor",
+    "role": "Host",
+    "description": "A close friend you haven’t seen in years appears at your door with a suitcase. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "You came.",
+        "ig": "",
+        "direction": "Delight. Let the smile reach your voice."
+      },
+      {
+        "en": "You came.",
+        "ig": "",
+        "direction": "Relief. Release a breath you’ve been holding."
+      },
+      {
+        "en": "You came.",
+        "ig": "",
+        "direction": "Disbelief. Take a second to recognize the face."
+      },
+      {
+        "en": "You came.",
+        "ig": "",
+        "direction": "Resentment. Remember how long you waited."
+      },
+      {
+        "en": "Who told you I was here?",
+        "ig": "",
+        "direction": "Curious. Try to guess the mutual friend."
+      },
+      {
+        "en": "Who told you I was here?",
+        "ig": "",
+        "direction": "Playful. Treat it like a clever trick."
+      },
+      {
+        "en": "Who told you I was here?",
+        "ig": "",
+        "direction": "Suspicious. Keep the door half closed."
+      },
+      {
+        "en": "Who told you I was here?",
+        "ig": "",
+        "direction": "Afraid. Someone was supposed to keep this secret."
+      },
+      {
+        "en": "Come in.",
+        "ig": "",
+        "direction": "Warm. Make space at once."
+      },
+      {
+        "en": "Come in.",
+        "ig": "",
+        "direction": "Urgent. Get your friend out of sight."
+      },
+      {
+        "en": "Come in.",
+        "ig": "",
+        "direction": "Reluctant. Decide to be polite."
+      },
+      {
+        "en": "Come in.",
+        "ig": "",
+        "direction": "Amused. Notice the enormous suitcase."
+      },
+      {
+        "en": "I kept your room exactly the way you left it.",
+        "ig": "",
+        "direction": "Proud. Show off your care."
+      },
+      {
+        "en": "I kept your room exactly the way you left it.",
+        "ig": "",
+        "direction": "Sad. Feel the empty years."
+      },
+      {
+        "en": "I kept your room exactly the way you left it.",
+        "ig": "",
+        "direction": "Accusing. Make the absence sting."
+      },
+      {
+        "en": "I kept your room exactly the way you left it.",
+        "ig": "",
+        "direction": "Shy. Admit how much you hoped."
+      },
+      {
+        "en": "How long are you staying?",
+        "ig": "",
+        "direction": "Hopeful. Wish for a long visit."
+      },
+      {
+        "en": "How long are you staying?",
+        "ig": "",
+        "direction": "Anxious. Think about the lack of space."
+      },
+      {
+        "en": "How long are you staying?",
+        "ig": "",
+        "direction": "Irritated. You have other plans."
+      },
+      {
+        "en": "How long are you staying?",
+        "ig": "",
+        "direction": "Excited. Start planning an outing."
+      }
+    ]
+  },
+  {
+    "title": "The envelope",
+    "role": "Younger sibling",
+    "description": "Your older sister brings a sealed letter from the school where you applied for a scholarship. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Is that mine?",
+        "ig": "",
+        "direction": "Eager. Reach for the letter."
+      },
+      {
+        "en": "Is that mine?",
+        "ig": "",
+        "direction": "Nervous. Keep your hands still."
+      },
+      {
+        "en": "Is that mine?",
+        "ig": "",
+        "direction": "Confused. The envelope looks unfamiliar."
+      },
+      {
+        "en": "Is that mine?",
+        "ig": "",
+        "direction": "Annoyed. She has been holding it all day."
+      },
+      {
+        "en": "Open it.",
+        "ig": "",
+        "direction": "Trusting. Give her permission."
+      },
+      {
+        "en": "Open it.",
+        "ig": "",
+        "direction": "Impatient. She’s taking too long."
+      },
+      {
+        "en": "Open it.",
+        "ig": "",
+        "direction": "Frightened. You can’t face the result alone."
+      },
+      {
+        "en": "Open it.",
+        "ig": "",
+        "direction": "Playful. Turn the moment into a ceremony."
+      },
+      {
+        "en": "Read that part again.",
+        "ig": "",
+        "direction": "Amazed. The amount sounds impossible."
+      },
+      {
+        "en": "Read that part again.",
+        "ig": "",
+        "direction": "Suspicious. Listen for a condition."
+      },
+      {
+        "en": "Read that part again.",
+        "ig": "",
+        "direction": "Delighted. Savour the good news."
+      },
+      {
+        "en": "Read that part again.",
+        "ig": "",
+        "direction": "Distracted. You missed a word."
+      },
+      {
+        "en": "They want me there on Monday morning.",
+        "ig": "",
+        "direction": "Proud. The invitation feels earned."
+      },
+      {
+        "en": "They want me there on Monday morning.",
+        "ig": "",
+        "direction": "Panicked. You have no ticket."
+      },
+      {
+        "en": "They want me there on Monday morning.",
+        "ig": "",
+        "direction": "Disappointed. You’ll miss a celebration."
+      },
+      {
+        "en": "They want me there on Monday morning.",
+        "ig": "",
+        "direction": "Determined. Start making plans."
+      },
+      {
+        "en": "We have to tell Dad before he hears it from somebody else.",
+        "ig": "",
+        "direction": "Excited. Picture his smile."
+      },
+      {
+        "en": "We have to tell Dad before he hears it from somebody else.",
+        "ig": "",
+        "direction": "Worried. He hates surprises."
+      },
+      {
+        "en": "We have to tell Dad before he hears it from somebody else.",
+        "ig": "",
+        "direction": "Firm. Take charge of the conversation."
+      },
+      {
+        "en": "We have to tell Dad before he hears it from somebody else.",
+        "ig": "",
+        "direction": "Tender. You want him to feel included."
+      }
+    ]
+  },
+  {
+    "title": "After closing time",
+    "role": "Business partner",
+    "description": "You and a longtime friend are checking the day’s sales. The cash total differs from the amount in the book. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Count it again.",
+        "ig": "",
+        "direction": "Calm. Check a routine discrepancy."
+      },
+      {
+        "en": "Count it again.",
+        "ig": "",
+        "direction": "Angry. Hold your temper."
+      },
+      {
+        "en": "Count it again.",
+        "ig": "",
+        "direction": "Hopeful. A small mistake would explain it."
+      },
+      {
+        "en": "Count it again.",
+        "ig": "",
+        "direction": "Exhausted. It’s the third count."
+      },
+      {
+        "en": "Where’s the receipt?",
+        "ig": "",
+        "direction": "Curious. Search the counter."
+      },
+      {
+        "en": "Where’s the receipt?",
+        "ig": "",
+        "direction": "Panicked. The customer is coming back."
+      },
+      {
+        "en": "Where’s the receipt?",
+        "ig": "",
+        "direction": "Accusing. Look straight at your partner."
+      },
+      {
+        "en": "Where’s the receipt?",
+        "ig": "",
+        "direction": "Amused. Spot it under their elbow."
+      },
+      {
+        "en": "I gave you the key.",
+        "ig": "",
+        "direction": "Certain. Recall the handover."
+      },
+      {
+        "en": "I gave you the key.",
+        "ig": "",
+        "direction": "Defensive. Resist taking the blame."
+      },
+      {
+        "en": "I gave you the key.",
+        "ig": "",
+        "direction": "Bewildered. Question your memory."
+      },
+      {
+        "en": "I gave you the key.",
+        "ig": "",
+        "direction": "Regretful. Wish you’d kept it."
+      },
+      {
+        "en": "You were the last person to leave the shop yesterday.",
+        "ig": "",
+        "direction": "Suspicious. Stress the last person."
+      },
+      {
+        "en": "You were the last person to leave the shop yesterday.",
+        "ig": "",
+        "direction": "Helpful. Jog your friend’s memory."
+      },
+      {
+        "en": "You were the last person to leave the shop yesterday.",
+        "ig": "",
+        "direction": "Worried. Realize what others may think."
+      },
+      {
+        "en": "You were the last person to leave the shop yesterday.",
+        "ig": "",
+        "direction": "Frustrated. Repeat a point they keep missing."
+      },
+      {
+        "en": "We’ll sort it out in the morning.",
+        "ig": "",
+        "direction": "Reassuring. Settle your friend."
+      },
+      {
+        "en": "We’ll sort it out in the morning.",
+        "ig": "",
+        "direction": "Resigned. Give up for tonight."
+      },
+      {
+        "en": "We’ll sort it out in the morning.",
+        "ig": "",
+        "direction": "Stern. End the argument."
+      },
+      {
+        "en": "We’ll sort it out in the morning.",
+        "ig": "",
+        "direction": "Confident. You know what to check."
+      }
+    ]
+  },
+  {
+    "title": "The last rehearsal",
+    "role": "Stage partner",
+    "description": "A fellow actor is considering walking away just before the two of you go onstage. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Are you sure?",
+        "ig": "",
+        "direction": "Concerned. Give them time."
+      },
+      {
+        "en": "Are you sure?",
+        "ig": "",
+        "direction": "Incredulous. You’ve rehearsed for months."
+      },
+      {
+        "en": "Are you sure?",
+        "ig": "",
+        "direction": "Hopeful. You secretly want to leave too."
+      },
+      {
+        "en": "Are you sure?",
+        "ig": "",
+        "direction": "Challenging. Test their resolve."
+      },
+      {
+        "en": "Look at me.",
+        "ig": "",
+        "direction": "Gentle. Help them focus."
+      },
+      {
+        "en": "Look at me.",
+        "ig": "",
+        "direction": "Urgent. The curtain is moving."
+      },
+      {
+        "en": "Look at me.",
+        "ig": "",
+        "direction": "Playful. Show them your ridiculous costume."
+      },
+      {
+        "en": "Look at me.",
+        "ig": "",
+        "direction": "Hurt. They’ve been avoiding your eyes."
+      },
+      {
+        "en": "I know my lines.",
+        "ig": "",
+        "direction": "Confident. Answer without hesitation."
+      },
+      {
+        "en": "I know my lines.",
+        "ig": "",
+        "direction": "Embarrassed. You just missed a cue."
+      },
+      {
+        "en": "I know my lines.",
+        "ig": "",
+        "direction": "Indignant. They doubt your preparation."
+      },
+      {
+        "en": "I know my lines.",
+        "ig": "",
+        "direction": "Nervous. Try to convince yourself."
+      },
+      {
+        "en": "We can still get out through the back door.",
+        "ig": "",
+        "direction": "Mischievous. Suggest a shared escape."
+      },
+      {
+        "en": "We can still get out through the back door.",
+        "ig": "",
+        "direction": "Afraid. Listen for footsteps."
+      },
+      {
+        "en": "We can still get out through the back door.",
+        "ig": "",
+        "direction": "Practical. Explain the route."
+      },
+      {
+        "en": "We can still get out through the back door.",
+        "ig": "",
+        "direction": "Relieved. You’ve just spotted the exit."
+      },
+      {
+        "en": "They’re calling our names.",
+        "ig": "",
+        "direction": "Thrilled. Hear the audience cheering."
+      },
+      {
+        "en": "They’re calling our names.",
+        "ig": "",
+        "direction": "Terrified. Feel your throat tighten slightly."
+      },
+      {
+        "en": "They’re calling our names.",
+        "ig": "",
+        "direction": "Surprised. It’s earlier than expected."
+      },
+      {
+        "en": "They’re calling our names.",
+        "ig": "",
+        "direction": "Proud. Take in how far you’ve come."
+      }
+    ]
+  },
+  {
+    "title": "The borrowed car",
+    "role": "Car owner",
+    "description": "Your younger cousin has come to return your car much later than agreed. Hear the other person’s words in your head. Speak only your reply.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Where have you been?",
+        "ig": "",
+        "direction": "They say “I’m back.” Keep your voice low."
+      },
+      {
+        "en": "My phone has been right here beside me all evening.",
+        "ig": "",
+        "direction": "They say “I tried calling you.” Point out the contradiction."
+      },
+      {
+        "en": "Whose battery?",
+        "ig": "",
+        "direction": "They say “Maybe the battery died.” Cut in quickly."
+      },
+      {
+        "en": "Go ahead.",
+        "ig": "",
+        "direction": "They say “Can I explain?” Wait for the story."
+      },
+      {
+        "en": "Which station did you go to?",
+        "ig": "",
+        "direction": "They say “There was a long queue for fuel.” Try to picture the route."
+      },
+      {
+        "en": "That place closed last month.",
+        "ig": "",
+        "direction": "They say “The one near the bridge.” Sound certain."
+      },
+      {
+        "en": "Oh, that one.",
+        "ig": "",
+        "direction": "They say “I meant the new bridge.” Let your suspicion ease."
+      },
+      {
+        "en": "You didn’t have to do that.",
+        "ig": "",
+        "direction": "They say “I filled the tank for you.” Acknowledge the gesture."
+      },
+      {
+        "en": "I was worried when it got dark and nobody knew where you were.",
+        "ig": "",
+        "direction": "They say “Are you still angry?” Let the fear show."
+      },
+      {
+        "en": "Ask me again after breakfast.",
+        "ig": "",
+        "direction": "They say “Can I take it tomorrow?” Leave the answer open."
+      }
+    ]
+  },
+  {
+    "title": "A seat by the window",
+    "role": "Passenger",
+    "description": "At the motor park a stranger asks you to change seats so they can sit beside their mother. Hear the other person’s words in your head. Speak only your reply.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Yes, I am.",
+        "ig": "",
+        "direction": "They say “Is anyone sitting here?” Respond politely."
+      },
+      {
+        "en": "Where to?",
+        "ig": "",
+        "direction": "They say “Would you mind moving?” Check before agreeing."
+      },
+      {
+        "en": "I get sick when I sit that far back.",
+        "ig": "",
+        "direction": "They say “There’s a seat at the back.” Explain without embarrassment."
+      },
+      {
+        "en": "Is that your mother in the front row?",
+        "ig": "",
+        "direction": "They say “My mother needs me beside her.” Show concern."
+      },
+      {
+        "en": "Let me think.",
+        "ig": "",
+        "direction": "They say “Yes, by the window.” Look for an alternative."
+      },
+      {
+        "en": "Give me a moment.",
+        "ig": "",
+        "direction": "They say “Should I ask the driver?” Keep it friendly."
+      },
+      {
+        "en": "My brother might be willing to swap with you if you don’t mind the aisle.",
+        "ig": "",
+        "direction": "They say “We’re about to leave.” Offer a solution."
+      },
+      {
+        "en": "The man in the red cap.",
+        "ig": "",
+        "direction": "They say “Which one is he?” Help them spot him."
+      },
+      {
+        "en": "Good, let’s move these bags.",
+        "ig": "",
+        "direction": "They say “He said yes!” Act promptly."
+      },
+      {
+        "en": "Have a safe trip.",
+        "ig": "",
+        "direction": "They say “Thank you so much.” Send them off warmly."
+      }
+    ]
+  },
+  {
+    "title": "The cake order",
+    "role": "Baker",
+    "description": "A regular customer phones to change an order on the morning of a birthday party. Hear the other person’s words in your head. Speak only your reply.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "The cake is already in the oven.",
+        "ig": "",
+        "direction": "They say “Have you started yet?” Give a straightforward update."
+      },
+      {
+        "en": "How many people are coming now?",
+        "ig": "",
+        "direction": "They say “Can we make it bigger?” Work out the scale."
+      },
+      {
+        "en": "Thirty more than yesterday?",
+        "ig": "",
+        "direction": "They say “About thirty more.” Stress the extra guests."
+      },
+      {
+        "en": "I could make an extra tray of cupcakes.",
+        "ig": "",
+        "direction": "They say “Yes, my cousins are coming.” Think aloud."
+      },
+      {
+        "en": "I have enough blue icing for both.",
+        "ig": "",
+        "direction": "They say “Will they match the cake?” Reassure the caller."
+      },
+      {
+        "en": "Would his initials do?",
+        "ig": "",
+        "direction": "They say “Can you write his name on each one?” Suggest a compromise."
+      },
+      {
+        "en": "That works.",
+        "ig": "",
+        "direction": "They say “Just the letter K, then.” Sound relieved."
+      },
+      {
+        "en": "I’ll need another hour if you want the icing to set before you travel.",
+        "ig": "",
+        "direction": "They say “Can I collect everything at noon?” Set a clear limit."
+      },
+      {
+        "en": "Please tell her to bring the receipt.",
+        "ig": "",
+        "direction": "They say “I’ll send my sister at one.” Confirm the arrangement."
+      },
+      {
+        "en": "Keep a cupcake for me.",
+        "ig": "",
+        "direction": "They say “You’ve saved me!” End with a light joke."
+      }
+    ]
+  },
+  {
+    "title": "Stories from the old house",
+    "role": "Adult sibling",
+    "description": "You and your sibling are packing up the family home. Each object brings back a different memory. Tell each story in one take.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "Do you remember this tin? I spent half my childhood trying to open it. The day I finally got the lid off, all I found inside were a needle and six brown buttons.",
+        "ig": "",
+        "direction": "Begin with the thrill of a secret. Let the disappointment land on the buttons."
+      },
+      {
+        "en": "Dad marked our heights on this door every Christmas. One year I stood on my toes, and he drew a little star beside my name. I thought it meant I’d won.",
+        "ig": "",
+        "direction": "Tell it as a confession. Smile at your younger self."
+      },
+      {
+        "en": "I know the radio doesn’t work. I still want it. Every time I turn that dial, I can almost hear Grandma telling us to be quiet because the news is about to start.",
+        "ig": "",
+        "direction": "Defend the radio at first. Soften when you remember her."
+      },
+      {
+        "en": "My feet used to swing in the air when I sat on that stool. Now look at it. How did we ever fit three of us on there to watch television?",
+        "ig": "",
+        "direction": "Pause to take in the size of it. Share the joke."
+      },
+      {
+        "en": "Let’s leave the mango tree alone. By the time the new family moves in, the fruit will be ripe. Imagine those children waking up on their first morning to the sound of mangoes hitting the roof.",
+        "ig": "",
+        "direction": "Make a quiet case for leaving something behind. Listen for the imagined sound."
+      }
+    ]
+  },
+  {
+    "title": "The first day in business",
+    "role": "New shop owner",
+    "description": "After closing your shop for the first time, you send five short voice notes to the friend who helped you get started.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "I got here before sunrise and stood outside for ten minutes with the key in my hand. Then the woman next door said, “Are you waiting for somebody to open your own shop for you?”",
+        "ig": "",
+        "direction": "Start quietly. Give the neighbour an amused voice."
+      },
+      {
+        "en": "My first customer wanted a single envelope. I gave him one and thanked him so many times that he came back to ask if he’d forgotten something.",
+        "ig": "",
+        "direction": "Let your pride turn to laughter."
+      },
+      {
+        "en": "You were right about the change. By nine o’clock I’d been to the bread seller twice to get change. Tomorrow I’m bringing plenty of small notes.",
+        "ig": "",
+        "direction": "Admit defeat to a friend. Emphasize twice."
+      },
+      {
+        "en": "It rained all afternoon. Three people came in to keep dry, and one of them ordered invitations for her wedding. I’m going to need your help with the spelling of a few names.",
+        "ig": "",
+        "direction": "Move from a slow afternoon to the surprise order."
+      },
+      {
+        "en": "I just counted everything twice. There’s enough to buy more paper and still take you out for dinner. Pick a place near the shop, please. I have to open early tomorrow.",
+        "ig": "",
+        "direction": "Hold back the news until the second sentence. Finish with a practical request."
+      }
+    ]
+  },
+  {
+    "title": "Silent listening at the door",
+    "role": "Listener",
+    "description": "Silent video only. No spoken lines. You hear activity on the other side of a closed door. Keep your face in frame. Each direction is a separate take. Start at rest and hold the final expression for two seconds.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A familiar laugh breaks the silence. Turn slightly towards it and let a smile form."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "You hear your name in a whisper. Stop what you’re doing and lean closer."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A key turns in the lock, then stops. Look down towards the handle and wait."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Someone begins to cry. Let your brow soften and start to reach towards the door."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Footsteps approach and pass by. Lift your head in expectation, then let your shoulders drop."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A song you know starts playing. Recognize the tune and nod to the beat without mouthing the words."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Two voices rise in an argument. Draw back slowly and hold still."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A baby finally stops crying. Stay alert for a beat, then relax your jaw."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "You hear a surprise party being planned for you. Catch yourself grinning and hide it."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A knock comes just as you turn away. Look back sharply, then wait for a second knock."
+      }
+    ]
+  },
+  {
+    "title": "Silent reactions across the table",
+    "role": "Dinner guest",
+    "description": "Silent video only. No spoken lines. You are sitting opposite a relative at a family dinner. Keep your eyes near the camera and react without speaking. Each direction is a separate take. Start at rest and hold the final expression for two seconds.",
+    "rateKobo": 0,
+    "lines": [
+      {
+        "en": "",
+        "ig": "",
+        "direction": "You recognize a cousin you haven’t seen in years. Study their face, then break into a smile."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Someone offers you a dish you dislike. Let a brief grimace turn into a polite smile."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "You notice a stain on your shirt. Look down, then glance up to see who noticed."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Your uncle starts telling the same story again. Settle in politely, then exchange a knowing look sideways."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A relative hands you a photograph upside down. Look puzzled, imagine turning it, then show recognition."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Your cousin takes credit for your cooking. Smile at the compliment until you realize who is getting it."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "A guest nearly drops a glass and catches it. Tense for the fall, then release your shoulders."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "You spot an empty chair where someone special used to sit. Let your smile fade and rest your gaze there."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Someone slides the last piece of cake towards you. Check that it’s meant for you, then nod in thanks."
+      },
+      {
+        "en": "",
+        "ig": "",
+        "direction": "Your family stands to applaud you. Look around in surprise, lower your eyes briefly, then look up with pride."
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "@olu/api",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.14"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "npm run build && OLU_DEMO=1 npm start",
+    "test": "npm run build && node --test test/*.test.mjs src/auditions/*.test.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1193.0",
+    "@better-auth/expo": "^1.7.30",
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.14",
+    "@thallesp/nestjs-better-auth": "^2.8.1",
+    "better-auth": "^1.7.30",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.1",
+    "multer": "^2.5.0",
+    "qs": "^6.17.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  }
+}
