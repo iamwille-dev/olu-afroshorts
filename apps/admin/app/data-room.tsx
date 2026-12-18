@@ -14,7 +14,7 @@ import {
 import { StudioHeader } from "./studio-header";
 import type { Library } from "./scripts";
 import { csv, notebook, type Dataset, type Recording } from "./notebook";
-import { prompts } from "./spoken";
+import { languageName } from "./spoken";
 
 const size = 25;
 const format = new Intl.DateTimeFormat("en-GB", {
@@ -162,8 +162,15 @@ export function DataRoom({
   const ready = rows.filter((r) => r.training === "Ready");
   const seconds = (list: Recording[]) =>
     list.reduce((sum, r) => sum + r.seconds, 0);
-  const ig = seconds(rows.filter((r) => r.locale === "ig-NG")),
-    total = seconds(rows);
+  const total = seconds(rows);
+  const byLanguage = new Map<string, number>();
+  for (const row of rows)
+    byLanguage.set(row.locale, (byLanguage.get(row.locale) ?? 0) + row.seconds);
+  const durations = Array.from(byLanguage, ([locale, time], i) => ({
+    locale,
+    time,
+    color: ["var(--brand)", "#425882"][i] ?? `hsl(${(i * 137) % 360} 50% 40%)`,
+  }));
   async function exportRows(kind: "csv" | "ipynb") {
     // Recheck the session and live eligibility for each export.
     const latest = await refresh();
@@ -267,21 +274,22 @@ export function DataRoom({
               <div>
                 <small>Time by language</small>
                 <div className="ds-bar">
-                  <i
-                    style={{ width: (total ? (100 * ig) / total : 0) + "%" }}
-                  />
-                  <i
-                    style={{
-                      width: (total ? (100 * (total - ig)) / total : 0) + "%",
-                    }}
-                  />
+                  {durations.map(({ locale, time, color }) => (
+                    <i
+                      key={locale}
+                      style={{
+                        background: color,
+                        width: (total ? (100 * time) / total : 0) + "%",
+                      }}
+                    />
+                  ))}
                 </div>
-                <p>
-                  Igbo <b>{duration(ig)}</b>
-                </p>
-                <p>
-                  Nigerian English <b>{duration(total - ig)}</b>
-                </p>
+                {durations.map(({ locale, time, color }) => (
+                  <p key={locale}>
+                    <i style={{ background: color }} />
+                    {languageName(locale)} <b>{duration(time)}</b>
+                  </p>
+                ))}
               </div>
               <div>
                 <small>Ready for training</small>
@@ -324,7 +332,11 @@ export function DataRoom({
                     .sort()
                     .map((v) => (
                       <option key={v} value={v}>
-                        {key === "speaker" ? v.slice(0, 10) : label(v)}
+                        {key === "speaker"
+                          ? v.slice(0, 10)
+                          : key === "locale"
+                            ? languageName(v)
+                            : label(v)}
                       </option>
                     ))}
                 </select>
@@ -445,7 +457,7 @@ function Row({
         <td data-label="Speaker">
           <code title={r.speaker}>{r.speaker.slice(0, 10)}</code>
         </td>
-        <td data-label="Language">{prompts[r.locale].label}</td>
+        <td data-label="Language">{languageName(r.locale)}</td>
         <td data-label="Duration">{r.seconds.toFixed(2)} s</td>
         <td data-label="Review">{label(r.review)}</td>
         <td data-label="Fee">{r.payment ?? "N/A"}</td>

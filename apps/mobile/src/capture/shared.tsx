@@ -2,6 +2,7 @@ import { StyleSheet, Text, View, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
 export type Take = {
+  ttsGrant?: string;
   id: string;
   uri: string;
   duration: number;
@@ -10,6 +11,7 @@ export type Take = {
 };
 export type ScreenProps = {
   line: string;
+  recordingLanguage: string;
   feedback?: string | null;
   initialMode?: Take["mode"];
   number: number;
@@ -26,7 +28,8 @@ export const accent = theme.accent;
 export const pad = (n: number) => String(n).padStart(2, "0");
 export const clock = (n: number) =>
   pad(Math.floor(n / 60)) + ":" + pad(Math.floor(n % 60));
-export function labels({ lang, number, total }: ScreenProps) {
+export type ReviewProps = Omit<ScreenProps, "onTake" | "onSelect">;
+export function labels({ lang, number, total }: ReviewProps) {
   const t = (en: string, ig: string) => (lang === "ig" ? ig : en);
   return {
     t,
@@ -47,7 +50,7 @@ export function Bar({
   onBack,
   locked = false,
 }: {
-  props: ScreenProps;
+  props: ReviewProps;
   onBack: () => void;
   locked?: boolean;
 }) {
@@ -77,7 +80,12 @@ export function Bar({
           size={27}
         />
       </Pressable>
-      <Text style={[styles.bold, { color: accent }]}>{line}</Text>
+      <View style={{ flex: 1, alignItems: "center" }}>
+        <Text style={[styles.bold, { color: accent }]}>
+          {props.recordingLanguage}
+        </Text>
+        <Text style={styles.muted}>{line}</Text>
+      </View>
       <View style={styles.row}>
         <Feather
           color="#ccc"

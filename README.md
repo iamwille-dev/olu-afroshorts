@@ -1,10 +1,16 @@
 # ÓLÚ Capture
 
-Private [ÓLÚ](olu-spec.md) pilot. Adults may record themselves for testing under the in-app terms. Use synthetic media for automated tests. No payments, casting, training or likeness reuse are authorized.
+Private [ÓLÚ](olu-spec.md) pilot. Adults may record themselves for testing under the in-app terms. Use synthetic media for automated tests. Pilot consent alone authorizes no payments, casting, training or likeness reuse. See [optional paid speech licensing](TTS-LICENSING.md) for the separate, disabled-by-default program.
 
 ## Studio
 
 Open [ÓLÚ Studio](https://olu.afroshorts.tv/studio) to [author, review and publish scripts](apps/admin/README.md#editorial-workflow) or assess submitted takes. Separate editor and reviewer accounts are available. A dedicated admin can do both jobs and correct rejection feedback. See the [review workflow and deployment notes](apps/admin/README.md).
+
+## Recording in two languages
+
+Choose an app language during onboarding. Open an audition and choose **Igbo** or **Nigerian English** under **Recording language**. Both prompts appear on the script screen. Read the highlighted version. After submitting, record the same line in the other language or continue in the current one. Each language has its own progress, private drafts, queue, review, feedback and pilot estimate. Both audio and video work in either language.
+
+Deploy the API and Studio together before distributing the updated mobile app. Existing drafts, claims and untagged recordings retain the Igbo prompt. No script duplication or republication is needed. For a new language, extend the prompt mapping and required line validation in the API, editor, preview and mobile registries. Only offer a language where a reviewed prompt is available, including for previously downloaded packs.
 
 ## iPhone pilot
 
@@ -63,7 +69,7 @@ This debug build embeds JS and assets. Stop Metro before a cold-start test. Rebu
 2. Download A mother’s concern. Turn on airplane mode, disable Wi-Fi and remove API forwarding with `adb reverse --remove tcp:4100`.
 3. Record a line in video mode. Replay, retake, compare thumbnails, choose the second take and queue it. Record another line in audio mode. Confirm both are queued.
 4. Force-stop the app and reopen offline. Check Downloaded and Upload queue. Confirm both selected takes survived.
-5. Restore port forwarding and Wi-Fi. With the app open, verify My tapes shows a receipt per submitted line and the queue clears. Relaunch and confirm the same receipts.
+5. Restore port forwarding and Wi-Fi. With the app open, verify My tapes shows a receipt per submitted language and line and the queue clears. Relaunch and confirm the same receipts.
 6. For local development, compare SHA-256 hashes for the selected device files with the server. The unselected file must have no corresponding receipt.
 
 ```sh
@@ -78,6 +84,8 @@ Capture currently stores per-account metadata in SQLite and takes in app-private
 
 ## Contributor dashboard
 
-Open **My tapes** online once to cache your account’s review history. Pull down to refresh. Tap a status count to filter, or a submission to see its line, timing, rate and receipt. Rejection feedback appears directly in the list. The upload queue contains local work still awaiting receipts. The pilot estimate includes only approved lines at their original rates. It does not represent a payout.
+Open **My tapes** online once to cache your account’s review history. Pull down to refresh. Tap a status count to filter, or a submission to see its line, timing, rate and receipt. Rejection feedback appears directly in the list. The upload queue counts only takes awaiting a receipt. The pilot estimate includes only approved lines at their original rates. It does not represent a payout.
+
+When two recordings compete for the same line, language and submission attempt, the server accepts only one. Retrying the same file with the same take ID returns the original receipt. If another take already occupies that attempt, the app checks the account’s receipts and keeps the extra recording under **My tapes > Saved on this device**. Tap the audition to play the local takes. These files stay on this phone and are lost if you uninstall the app or clear its data. If the app cannot confirm the conflict, the recording stays queued. For a rejected take, start a new attempt from the rejection in **My tapes**.
 
 From apps/mobile, run `npm run typecheck` and `node --test tests/history.test.mjs`. The optional simulator entry point `tests/dashboard-preview.tsx` uses synthetic recordings for visual checks. Device releases use `index.ts`.

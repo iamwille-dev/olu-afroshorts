@@ -587,3 +587,33 @@ progress::-webkit-progress-value {
     display: block;
   }
 }
+.script-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.script-actions button {
+  white-space: nowrap;
+}
+.script-modal select {
+  width: 100%;
+  font: inherit;
+  padding: 11px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+@media (max-width: 700px) {
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools .search {
+    flex: 1 0 100%;
+  }
+  .tools select {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+}

@@ -1,3 +1,4 @@
+import { playbackMode } from "./capture/audioMode";
 import { useEffect, useRef, useState } from "react";
 import {
   AppState,
@@ -205,7 +206,7 @@ function Recorder({
         setStage("recording");
       }
     } catch {
-      if (!video) void setAudioModeAsync({ allowsRecording: false });
+      if (!video) await playbackMode().catch(() => {});
       fail();
     }
   }
@@ -220,7 +221,8 @@ function Recorder({
       }
       const seconds = recorder.getStatus().durationMillis / 1000;
       await recorder.stop();
-      await setAudioModeAsync({ allowsRecording: false });
+      // Keep a good take even if the audio session is temporarily unavailable.
+      await playbackMode().catch(() => {});
       if (!recorder.uri) throw Error();
       await save(recorder.uri, seconds);
     } catch {

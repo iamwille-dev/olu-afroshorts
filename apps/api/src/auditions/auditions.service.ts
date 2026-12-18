@@ -18,11 +18,6 @@ import { inspect, mediaDirectory, type Upload } from './media'
 import { ScriptStore } from './scripts'
 import { packs, type Pack } from './packs'
 
-const prompts = { 'ig-NG': 'ig', 'en-NG': 'en' } as const
-function isLanguage(value: unknown): value is keyof typeof prompts {
-  return typeof value === 'string' && Object.hasOwn(prompts, value)
-}
-
 // Before bilingual capture all recordings used the Igbo prompt.
 const languageSql =
   "coalesce(json_extract(response,'$.spokenLanguage'),'ig-NG')"
@@ -170,11 +165,11 @@ export class AuditionsService implements OnModuleDestroy {
     return row && JSON.parse(String(row.manifest))
   }
 
-  list(user: string) {
+  list(user: string, allLanguages = true) {
     this.requireAgreement(user)
-    return [...this.scripts.published(), ...packs].map(
-      (pack) => this.claimed(user, pack.id) ?? pack,
-    )
+    return [...this.scripts.published(), ...packs]
+      .filter((p: Pack) => allLanguages || !p.language)
+      .map((pack) => this.claimed(user, pack.id) ?? pack)
   }
 
   claim(user: string, packId: string) {
@@ -214,7 +209,7 @@ export class AuditionsService implements OnModuleDestroy {
       .map((row) => JSON.parse(String(row.response)))
   }
 
-  dashboard(user: string) {
+  dashboard(user: string, allLanguages = true) {
     this.requireAgreement(user)
     // Only rejected receipts can be replaced. Approval closes only that language.
     const rows = this.db
@@ -228,10 +223,10 @@ export class AuditionsService implements OnModuleDestroy {
       JOIN claims c USING (account, packId)
       LEFT JOIN decisions d ON d.receiptId=json_extract(r.response,'$.receiptId')
       LEFT JOIN tts_fees f ON f.receiptId=d.receiptId
-      WHERE r.account=? ORDER BY r.rowid DESC
+      WHERE r.account=? AND (? OR json_extract(c.manifest, '$.language') IS NULL) ORDER BY r.rowid DESC
     `,
       )
-      .all(user)
+      .all(user, Number(allLanguages))
     let estimatedKobo = 0
     const items = rows.map((row) => {
       const {
@@ -244,9 +239,8 @@ export class AuditionsService implements OnModuleDestroy {
         mode,
         receivedAt,
       } = JSON.parse(String(row.response))
-      const { title, role, lines, rateKobo }: Pack = JSON.parse(
-        String(row.manifest),
-      )
+      const { title, role, lines, rateKobo, language, languageName }: Pack =
+        JSON.parse(String(row.manifest))
       const line = lines.find((l) => l.id === lineId)
       if (
         !line ||
@@ -269,7 +263,9 @@ export class AuditionsService implements OnModuleDestroy {
         spokenLanguage,
         title,
         role,
-        ig: line.ig,
+        ...(language
+          ? { language, languageName, translation: line.translation }
+          : { ig: line.ig }),
         en: line.en,
         direction: line.direction,
         mode,
@@ -299,7 +295,7 @@ export class AuditionsService implements OnModuleDestroy {
       replacesReceiptId,
       spokenLanguage = 'ig-NG',
     } = body ?? {}
-    if (!isLanguage(spokenLanguage))
+    if (typeof spokenLanguage !== 'string')
       throw new BadRequestException('Unsupported spoken language')
     if (
       !file ||
@@ -321,8 +317,13 @@ export class AuditionsService implements OnModuleDestroy {
       throw new BadRequestException('Invalid replacesReceiptId')
     const pack = this.claimed(user, packId)
     const line = pack?.lines.find((line) => line.id === lineId)
-    if (!line) throw new NotFoundException()
-    if (!line[prompts[spokenLanguage]]?.trim())
+    if (!pack || !line) throw new NotFoundException()
+    const prompt = pack.language
+      ? spokenLanguage === pack.language && line.translation
+      : spokenLanguage === 'ig-NG'
+        ? line.ig
+        : spokenLanguage === 'en-NG' && line.en
+    if (!prompt || !prompt.trim())
       throw new BadRequestException('Missing prompt in this language')
     const media = await inspect(file, mode)
     const receipt = {
@@ -410,7 +411,7 @@ export class AuditionsService implements OnModuleDestroy {
           JSON.stringify({
             ...media,
             ttsGrant:
-              mode === 'audio'
+              mode === 'audio' && !pack.language
                 ? this.tts.grant(user, body.ttsGrant)
                 : undefined,
           }),

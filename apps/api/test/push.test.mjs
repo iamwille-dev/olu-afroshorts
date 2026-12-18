@@ -72,4 +72,12 @@ test('push fanout, retry, user isolation and registration turnover', async (t) =
   await queue.flush();
   assert.equal(sends.length, 4);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM push_jobs').get().n, 0);
+
+  queue.device('b', { ...b, languages: 'all' }, true);
+  db.exec(`INSERT INTO script_versions VALUES ('translation',1,'editor','editor','publish',
+    '{"title":"Home","language":"yo","languageName":"Yoruba"}')`);
+  await queue.flush();
+  assert.equal(sends.length, 5);
+  assert.equal(sends[4].token, b.token);
+  assert.equal(sends[4].payload.aps.alert.body, 'Home · Yoruba');
 });

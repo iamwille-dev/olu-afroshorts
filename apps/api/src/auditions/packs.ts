@@ -79,4 +79,14 @@ export const packs = [
   },
 ]
 
-export type Pack = (typeof packs)[number]
+export type Pack = Omit<(typeof packs)[number], 'lines'> & {
+  language?: string
+  languageName?: string
+  lines: {
+    id: string
+    en: string
+    ig?: string
+    translation?: string
+    direction: string
+  }[]
+}

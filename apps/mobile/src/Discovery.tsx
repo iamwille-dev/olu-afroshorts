@@ -9,6 +9,7 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import { theme } from "./theme";
 import { T, I, Cover, styles as s, gray } from "./ui";
+import { languageLabel } from "./spoken";
 import type { Pack } from "./Capture";
 
 type Props = {
@@ -19,7 +20,14 @@ type Props = {
   t: (en: string, ig: string) => string;
 };
 
-export function Discovery({ packs, stored, open, rate, t }: Props) {
+export function Discovery({ packs: catalog, stored, open, rate, t }: Props) {
+  const [language, setLanguage] = useState("");
+  const groups = new Map(
+    catalog.map((p) => [p.language ?? "ig", languageLabel(p)]),
+  );
+  const packs = language
+    ? catalog.filter((p) => (p.language ?? "ig") === language)
+    : catalog;
   const { width, height } = useWindowDimensions();
   const [active, setActive] = useState(0);
   const itemWidth = width - 32;
@@ -27,11 +35,45 @@ export function Discovery({ packs, stored, open, rate, t }: Props) {
   const others = packs.filter((_, i) => i !== active);
   return (
     <View style={{ gap: 14 }}>
+      {groups.size > 1 && (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ gap: 8 }}
+        >
+          {Array.from(
+            new Map([["", t("All languages", "Asụsụ niile")], ...groups]),
+          ).map(([code, label]) => (
+            <Pressable
+              key={code}
+              accessibilityRole="button"
+              accessibilityState={{ selected: code === language }}
+              onPress={() => {
+                if (code !== language) {
+                  setLanguage(code);
+                  setActive(0);
+                }
+              }}
+              style={{
+                borderRadius: 22,
+                paddingHorizontal: 14,
+                paddingVertical: 11,
+                backgroundColor:
+                  code === language ? theme.action : theme.overlay,
+              }}
+            >
+              <T bold size={14} color={code === language ? theme.ink : "white"}>
+                {label}
+              </T>
+            </Pressable>
+          ))}
+        </ScrollView>
+      )}
       <ScrollView
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        key={width}
+        key={width + ":" + language}
         onMomentumScrollEnd={(e) =>
           setActive(Math.round(e.nativeEvent.contentOffset.x / itemWidth))
         }
@@ -79,14 +121,17 @@ export function Discovery({ packs, stored, open, rate, t }: Props) {
             >
               <I name={stored(p) ? "checkmark-circle" : "videocam"} size={14} />
               <T bold size={12}>
-                {stored(p) ? t("Downloaded", "Ebudatara") : "Igbo"}
+                {stored(p)
+                  ? t("Downloaded", "Ebudatara") + " · " + languageLabel(p)
+                  : languageLabel(p)}
               </T>
             </View>
             <T bold size={27}>
               {p.title}
             </T>
             <T size={14} color={theme.onPhoto}>
-              {p.lines.length} {t(p.lines.length === 1 ? "line" : "lines", "ahịrị")} • {rate(p)}
+              {p.lines.length}{" "}
+              {t(p.lines.length === 1 ? "line" : "lines", "ahịrị")} • {rate(p)}
             </T>
             <View
               style={[
@@ -115,17 +160,23 @@ export function Discovery({ packs, stored, open, rate, t }: Props) {
       {packs.length > 1 && (
         <>
           <View style={[s.row, { justifyContent: "center", gap: 6 }]}>
-            {packs.map((p, i) => (
-              <View
-                key={p.id}
-                style={{
-                  height: 7,
-                  width: active === i ? 22 : 7,
-                  borderRadius: 4,
-                  backgroundColor: active === i ? theme.primary : "#ffffff44",
-                }}
-              />
-            ))}
+            {packs.length > 12 ? (
+              <T size={13} color={gray}>
+                {active + 1} / {packs.length}
+              </T>
+            ) : (
+              packs.map((p, i) => (
+                <View
+                  key={p.id}
+                  style={{
+                    height: 7,
+                    width: active === i ? 22 : 7,
+                    borderRadius: 4,
+                    backgroundColor: active === i ? theme.primary : "#ffffff44",
+                  }}
+                />
+              ))
+            )}
           </View>
           <T bold size={21}>
             {t("More auditions", "Nnwale ndị ọzọ")}
@@ -159,12 +210,16 @@ export function Discovery({ packs, stored, open, rate, t }: Props) {
                   />
                   <View style={{ position: "absolute", bottom: 9, left: 10 }}>
                     <T size={13} bold>
-                      {p.lines.length} {t(p.lines.length === 1 ? "line" : "lines", "ahịrị")}
+                      {p.lines.length}{" "}
+                      {t(p.lines.length === 1 ? "line" : "lines", "ahịrị")}
                     </T>
                   </View>
                 </View>
                 <T bold size={16}>
                   {p.title}
+                </T>
+                <T color={gray} size={13}>
+                  {languageLabel(p)}
                 </T>
                 <T color={gray} size={13}>
                   {rate(p)}

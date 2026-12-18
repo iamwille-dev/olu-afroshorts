@@ -124,7 +124,7 @@ export function useNotifications(
         const result = await request<{
           registered: boolean;
           configured: boolean;
-        }>("push/register", { ...device, locale: lang });
+        }>("push/register", { ...device, locale: lang, languages: "all" });
         set(
           result.registered ? (result.configured ? "on" : "waiting") : "retry",
         );

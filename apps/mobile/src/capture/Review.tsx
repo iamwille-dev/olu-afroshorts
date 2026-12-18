@@ -1,3 +1,4 @@
+import { playbackMode } from "./audioMode";
 import { useEffect, useState, useRef } from "react";
 import {
   BackHandler,
@@ -13,18 +14,37 @@ import { Image } from "expo-image";
 import { Feather } from "@expo/vector-icons";
 import { useEvent } from "expo";
 import { theme } from "../theme";
-import { labels, accent, styles, Bar, clock, type ScreenProps } from "./shared";
+import {
+  labels,
+  accent,
+  styles,
+  Bar,
+  clock,
+  type ScreenProps,
+  type ReviewProps,
+} from "./shared";
 
 function AudioReview({
   uri,
   play,
   pause,
+  failed,
 }: {
   uri: string;
   play: string;
   pause: string;
+  failed: string;
 }) {
-  const player = useAudioPlayer(uri);
+  const player = useAudioPlayer(uri, { updateInterval: 150 });
+  const [error, setError] = useState(false);
+  const starting = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   const state = useAudioPlayerStatus(player);
   return (
     <View style={{ alignItems: "center", gap: 16 }}>
@@ -32,13 +52,28 @@ function AudioReview({
         accessibilityRole="button"
         accessibilityLabel={state.playing ? pause : play}
         onPress={async () => {
-          if (state.playing) {
-            player.pause();
-            return;
+          if (starting.current) return;
+          setError(false);
+          try {
+            if (state.playing) {
+              player.pause();
+              return;
+            }
+            starting.current = true;
+            // Reapply on every play, including restored drafts and after interruptions.
+            await playbackMode();
+            if (!mounted.current) return;
+            if (
+              state.didJustFinish ||
+              (state.duration > 0 && state.currentTime >= state.duration)
+            )
+              await player.seekTo(0);
+            if (mounted.current) player.play();
+          } catch {
+            if (mounted.current) setError(true);
+          } finally {
+            starting.current = false;
           }
-          if (state.didJustFinish || state.currentTime >= state.duration)
-            await player.seekTo(0);
-          player.play();
         }}
         style={({ pressed }) => ({
           padding: 18,
@@ -52,6 +87,7 @@ function AudioReview({
           size={36}
         />
       </Pressable>
+      {(error || state.error) && <Text style={styles.text}>{failed}</Text>}
       <Text style={styles.bold}>
         {clock(state.currentTime)} / {clock(state.duration)}
       </Text>
@@ -163,15 +199,21 @@ function ExtractFrame({
   return large ? null : <Feather name="video" color="white" size={25} />;
 }
 
-export function Review({
-  props,
-  retake,
-}: {
-  props: ScreenProps;
-  retake: () => void;
-}) {
+type ReviewOptions =
+  | { props: ScreenProps; retake: () => void; savedId?: never }
+  | { props: ReviewProps; savedId: string; retake?: never };
+
+export function Review(options: ReviewOptions) {
+  const { props, retake, savedId } = options;
   const { t, take } = labels(props);
-  const [index, setIndex] = useState(props.takes.length - 1);
+  const [index, setIndex] = useState(() =>
+    savedId
+      ? Math.max(
+          0,
+          props.takes.findIndex((item) => item.id === savedId),
+        )
+      : props.takes.length - 1,
+  );
   const selected = props.takes[index];
   const rail = useRef<React.ComponentRef<typeof ScrollView>>(null);
   useEffect(() => {
@@ -188,7 +230,19 @@ export function Review({
       <View
         style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 12, gap: 12 }}
       >
-        <Text style={styles.title}>{t("Review takes", "Lelee ndekọ")}</Text>
+        <Text style={styles.title}>
+          {savedId
+            ? t("Saved takes", "Ndekọ echekwara")
+            : t("Review takes", "Lelee ndekọ")}
+        </Text>
+        {savedId && (
+          <Text style={styles.muted}>
+            {t(
+              "Another take was submitted for this line. This recording stays on your device.",
+              "E zitela ndekọ ọzọ maka ahịrị a. Ndekọ a ga-adị na ekwentị gị.",
+            )}
+          </Text>
+        )}
         <View
           style={{
             flex: 1,
@@ -215,6 +269,7 @@ export function Review({
               uri={selected.uri}
               play={t("Play", "Kpọọ")}
               pause={t("Pause", "Kwụsịtụ")}
+              failed={t("Playback failed. Try again.", "Kpọọ ya ọzọ.")}
             />
           )}
         </View>
@@ -225,7 +280,9 @@ export function Review({
           showsHorizontalScrollIndicator={false}
           ref={rail}
           onContentSizeChange={() =>
-            rail.current?.scrollToEnd({ animated: false })
+            savedId
+              ? rail.current?.scrollTo({ x: index * 140, animated: false })
+              : rail.current?.scrollToEnd({ animated: false })
           }
         >
           {props.takes.map((item, i) => (
@@ -285,33 +342,36 @@ export function Review({
             {t("Saved on this device", "Echekwara na ekwentị a")}
           </Text>
         </View>
-        <View style={styles.row}>
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.button,
-              pressed && { backgroundColor: theme.pill },
-              { flex: 1 },
-            ]}
-            onPress={retake}
-          >
-            <Text style={styles.bold}>{t("Retake", "Dekọọ ọzọ")}</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.button,
-              styles.primary,
-              pressed && styles.pressed,
-              { flex: 1.6 },
-            ]}
-            onPress={() => props.onSelect(selected)}
-          >
-            <Text style={[styles.bold, { color: theme.ink }]}>
-              {t("Use take", "Jiri ndekọ")} {String(index + 1).padStart(2, "0")}
-            </Text>
-          </Pressable>
-        </View>
+        {options.retake && (
+          <View style={styles.row}>
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [
+                styles.button,
+                pressed && { backgroundColor: theme.pill },
+                { flex: 1 },
+              ]}
+              onPress={retake}
+            >
+              <Text style={styles.bold}>{t("Retake", "Dekọọ ọzọ")}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [
+                styles.button,
+                styles.primary,
+                pressed && styles.pressed,
+                { flex: 1.6 },
+              ]}
+              onPress={() => options.props.onSelect(selected)}
+            >
+              <Text style={[styles.bold, { color: theme.ink }]}>
+                {t("Use take", "Jiri ndekọ")}{" "}
+                {String(index + 1).padStart(2, "0")}
+              </Text>
+            </Pressable>
+          </View>
+        )}
       </View>
     </View>
   );

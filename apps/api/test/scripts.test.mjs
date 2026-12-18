@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
-import { fork } from 'node:child_process';
+import { execFileSync, fork } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -194,5 +194,80 @@ test(
     await write('/' + own.id, body, editor, 403);
     await write('/' + own.id + '/submit', { version: 1 }, admin);
     await write('/' + own.id + '/approve', { version: 2 }, admin);
+
+    const clone = (language, user = editor, status) =>
+      write('/languages', { language }, user, status);
+    await clone('yo', reviewer, 403);
+    for (const code of ['ig', 'eng', 'yo-NG', 'zzz', 'und'])
+      await clone(code, editor, 400);
+    const visible = await packs();
+    const { drafts } = await clone('YO');
+    assert.equal(drafts.length, 2);
+    const copy = drafts.find((s) => s.sourceId === published.id);
+    assert.equal(copy.status, 'draft');
+    assert.equal(copy.version, 1);
+    assert.equal(copy.language, 'yo');
+    assert.equal(copy.feedback, null);
+    assert.equal(copy.rateKobo, body.rateKobo);
+    assert.deepEqual(copy.lines, lines.map(({ en, direction }) =>
+      ({ en, direction, translation: '' })));
+    const target = '/' + copy.id;
+    await write(target + '/submit', { version: 1 }, editor, 400);
+    const saved = await write(target, {
+      version: 1, language: 'ig',
+      lines: copy.lines.map(line => ({ ...line, translation: 'Báwo?' })),
+    }, editor);
+    assert.equal(saved.language, 'yo');
+    assert.equal((await clone('yo')).drafts.length, 0);
+    assert.equal((await clone('yo', admin)).drafts.length, 1);
+    assert.equal((await clone('ha', admin)).drafts.length, 3);
+    const updated = (await get(base, editor)).scripts;
+    assert.deepEqual(updated.find(s => s.id === copy.id), saved);
+    assert.deepEqual(updated.find(s => s.id === published.id), published);
+    assert.equal(updated.filter(s => s.language === 'ha').length, 2);
+    await write(target + '/submit', { version: 2 }, editor);
+    await write(target + '/approve', { version: 3 }, reviewer);
+    const catalog = () => get(api + '/packs?languages=all', actor);
+    assert.deepEqual(await catalog(), visible);
+    await write(target + '/publish', { version: 4 }, editor);
+    assert.deepEqual(await packs(), visible);
+    const [yoruba, ...originals] = await catalog();
+    assert.deepEqual(originals, visible);
+    assert.equal(yoruba.language, 'yo');
+    assert.equal(yoruba.languageName, 'Yoruba');
+    assert.equal(yoruba.lines[0].translation, 'Báwo?');
+    assert.equal(yoruba.lines[0].ig, undefined);
+    assert.deepEqual(await claim(copy.id), yoruba);
+    const wave = execFileSync('ffmpeg', [
+      '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1',
+      '-f', 'wav', 'pipe:1',
+    ]);
+    async function upload(code, status) {
+      const form = new FormData();
+      form.set('file', new Blob([wave]), 'test.wav');
+      form.set('packId', copy.id);
+      form.set('lineId', '1');
+      form.set('mode', 'audio');
+      form.set('takeId', 'translation');
+      form.set('spokenLanguage', code);
+      form.set('ttsGrant', 'not-covered');
+      return (await request(api + '/spoken-takes', status, {
+        method: 'POST', headers: actor, body: form,
+      })).json();
+    }
+    await upload('ig-NG', 400);
+    await upload('en-NG', 400);
+    await upload('ha', 400);
+    const receipt = await upload('yo', 202);
+    assert.equal(receipt.spokenLanguage, 'yo');
+    const [entry] = (await get(api + '/dashboard?languages=all', actor)).items;
+    assert.equal(entry.translation, 'Báwo?');
+    assert.equal(entry.languageName, 'Yoruba');
+    assert.equal(entry.ttsPending, undefined);
+    assert.deepEqual((await get(api + '/dashboard', actor)).items, []);
+    const [take] = await get(url + '/api/v1/reviews', reviewer);
+    assert.equal(take.translation, 'Báwo?');
+    assert.equal(take.spokenLanguage, 'yo');
+    assert.equal(take.en, lines[0].en);
   },
 );

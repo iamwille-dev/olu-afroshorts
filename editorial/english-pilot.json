@@ -3,7 +3,7 @@
     "title": "Breakfast for the road",
     "role": "Older sibling",
     "description": "Your younger brother is rushing to catch a bus. You want him to eat something without starting another argument.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "You’re up early.",
@@ -61,7 +61,7 @@
     "title": "The last basket of tomatoes",
     "role": "Regular customer",
     "description": "You buy from the same trader every Saturday. Today you need ripe tomatoes for stew and firm ones for later in the week.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "Good morning, Madam.",
@@ -119,7 +119,7 @@
     "title": "Finding the blue gate",
     "role": "Host",
     "description": "Your aunt is visiting your new flat in Enugu for the first time. She calls from the wrong end of the street.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "Where are you now?",
@@ -177,7 +177,7 @@
     "title": "A dress for Saturday",
     "role": "Tailor",
     "description": "A longtime customer tries on a dress for her sister’s wedding. She needs to be able to move comfortably.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "How does it feel?",
@@ -235,7 +235,7 @@
     "title": "The water is back",
     "role": "Neighbour",
     "description": "The tap in your shared compound has started running after two dry days. You and the next-door neighbour take turns filling containers.",
-    "rateKobo": 0,
+    "rateKobo": 20000,
     "lines": [
       {
         "en": "It’s running!",
@@ -293,7 +293,7 @@
     "title": "A shift to swap",
     "role": "Shop assistant",
     "description": "You need a colleague to cover the start of your Friday shift so you can attend your daughter’s school event.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "Are you free on Friday?",
@@ -351,7 +351,7 @@
     "title": "A parcel for Amaka",
     "role": "Parcel clerk",
     "description": "Two parcels have arrived under similar names. A customer at the counter is collecting one for his sister.",
-    "rateKobo": 0,
+    "rateKobo": 20000,
     "lines": [
       {
         "en": "Who sent you?",
@@ -409,7 +409,7 @@
     "title": "Saving seats at the hall",
     "role": "Family volunteer",
     "description": "Guests are arriving for your uncle’s retirement party. Your cousin is helping you seat the family before the speeches.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "How many chairs are left?",
@@ -467,7 +467,7 @@
     "title": "A voice note that cut off",
     "role": "Friend",
     "description": "Your friend is trying to send directions to a rehearsal through WhatsApp. The connection keeps dropping. Use casual speech and keep app names recognizable.",
-    "rateKobo": 0,
+    "rateKobo": 20000,
     "lines": [
       {
         "en": "I got your message.",
@@ -525,7 +525,7 @@
     "title": "Soup for tomorrow",
     "role": "Adult grandchild",
     "description": "Your grandmother is teaching you her recipe over the phone. Your hands are busy and you’re trying to remember the order.",
-    "rateKobo": 0,
+    "rateKobo": 21000,
     "lines": [
       {
         "en": "I’m ready.",
@@ -583,7 +583,7 @@
     "title": "The unexpected visitor",
     "role": "Host",
     "description": "A close friend you haven’t seen in years appears at your door with a suitcase. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
-    "rateKobo": 0,
+    "rateKobo": 30000,
     "lines": [
       {
         "en": "You came.",
@@ -691,7 +691,7 @@
     "title": "The envelope",
     "role": "Younger sibling",
     "description": "Your older sister brings a sealed letter from the school where you applied for a scholarship. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
-    "rateKobo": 0,
+    "rateKobo": 31000,
     "lines": [
       {
         "en": "Is that mine?",
@@ -799,7 +799,7 @@
     "title": "After closing time",
     "role": "Business partner",
     "description": "You and a longtime friend are checking the day’s sales. The cash total differs from the amount in the book. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
-    "rateKobo": 0,
+    "rateKobo": 31000,
     "lines": [
       {
         "en": "Count it again.",
@@ -907,7 +907,7 @@
     "title": "The last rehearsal",
     "role": "Stage partner",
     "description": "A fellow actor is considering walking away just before the two of you go onstage. Each group of four repeats one line. Keep the wording fixed and play each cue as a separate possibility.",
-    "rateKobo": 0,
+    "rateKobo": 30000,
     "lines": [
       {
         "en": "Are you sure?",
@@ -1015,7 +1015,7 @@
     "title": "The borrowed car",
     "role": "Car owner",
     "description": "Your younger cousin has come to return your car much later than agreed. Hear the other person’s words in your head. Speak only your reply.",
-    "rateKobo": 0,
+    "rateKobo": 26000,
     "lines": [
       {
         "en": "Where have you been?",
@@ -1073,7 +1073,7 @@
     "title": "A seat by the window",
     "role": "Passenger",
     "description": "At the motor park a stranger asks you to change seats so they can sit beside their mother. Hear the other person’s words in your head. Speak only your reply.",
-    "rateKobo": 0,
+    "rateKobo": 26000,
     "lines": [
       {
         "en": "Yes, I am.",
@@ -1131,7 +1131,7 @@
     "title": "The cake order",
     "role": "Baker",
     "description": "A regular customer phones to change an order on the morning of a birthday party. Hear the other person’s words in your head. Speak only your reply.",
-    "rateKobo": 0,
+    "rateKobo": 26000,
     "lines": [
       {
         "en": "The cake is already in the oven.",
@@ -1189,7 +1189,7 @@
     "title": "Stories from the old house",
     "role": "Adult sibling",
     "description": "You and your sibling are packing up the family home. Each object brings back a different memory. Tell each story in one take.",
-    "rateKobo": 0,
+    "rateKobo": 63000,
     "lines": [
       {
         "en": "Do you remember this tin? I spent half my childhood trying to open it. The day I finally got the lid off, all I found inside were a needle and six brown buttons.",
@@ -1222,7 +1222,7 @@
     "title": "The first day in business",
     "role": "New shop owner",
     "description": "After closing your shop for the first time, you send five short voice notes to the friend who helped you get started.",
-    "rateKobo": 0,
+    "rateKobo": 60000,
     "lines": [
       {
         "en": "I got here before sunrise and stood outside for ten minutes with the key in my hand. Then the woman next door said, “Are you waiting for somebody to open your own shop for you?”",
@@ -1255,7 +1255,7 @@
     "title": "Silent listening at the door",
     "role": "Listener",
     "description": "Silent video only. No spoken lines. You hear activity on the other side of a closed door. Keep your face in frame. Each direction is a separate take. Start at rest and hold the final expression for two seconds.",
-    "rateKobo": 0,
+    "rateKobo": 20000,
     "lines": [
       {
         "en": "",
@@ -1313,7 +1313,7 @@
     "title": "Silent reactions across the table",
     "role": "Dinner guest",
     "description": "Silent video only. No spoken lines. You are sitting opposite a relative at a family dinner. Keep your eyes near the camera and react without speaking. Each direction is a separate take. Start at rest and hold the final expression for two seconds.",
-    "rateKobo": 0,
+    "rateKobo": 20000,
     "lines": [
       {
         "en": "",

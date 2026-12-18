@@ -20,7 +20,7 @@ import { auth, request } from "./auth";
 import { Brand, Button, Page, T, I, styles as s, accent, gray } from "./ui";
 export type Lang = "en" | "ig";
 type Profile = { language: Lang | null; termsVersion: string | null };
-function PrivacyLink({ lang }: { lang: Lang }) {
+export function PrivacyLink({ lang }: { lang: Lang }) {
   const url = "https://olu.afroshorts.tv/studio/privacy.html";
   const label = lang === "ig" ? "Iwu nzuzo" : "Privacy policy";
   return (
@@ -29,7 +29,9 @@ function PrivacyLink({ lang }: { lang: Lang }) {
       onPress={() => Linking.openURL(url).catch(() => Alert.alert(label, url))}
       style={{ minHeight: 44, alignItems: "center", justifyContent: "center" }}
     >
-      <T size={14} bold>{label}</T>
+      <T size={14} bold>
+        {label}
+      </T>
     </Pressable>
   );
 }
@@ -300,7 +302,7 @@ export function Welcome({ done }: { done: (lang: Lang) => void }) {
     <Page>
       <Brand />
       <T size={32} bold>
-        {t("Choose your language", "Họrọ asụsụ gị")}
+        {t("Choose your app language", "Họrọ asụsụ ngwa a")}
       </T>
       <View style={s.row}>
         {(["en", "ig"] as const).map((v) => (
@@ -318,6 +320,12 @@ export function Welcome({ done }: { done: (lang: Lang) => void }) {
         ))}
       </View>
       <Terms lang={lang} />
+      <T color={gray}>
+        {t(
+          "The pilot alone gives no training rights. After joining, you can separately choose paid commercial speech training in Account, if offered.",
+          "Nnwale naanị anaghị enye ikike ịzụ AI. Ị banye, ị nwere ike ịhọrọ ọzụzụ olu maka ụgwọ n’Akaụntụ ma ọ bụrụ na e nyere gị ohere.",
+        )}
+      </T>
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked: accepted }}

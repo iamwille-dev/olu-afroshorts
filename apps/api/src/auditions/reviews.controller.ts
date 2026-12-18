@@ -95,7 +95,9 @@ export class ReviewsController implements OnModuleInit, OnModuleDestroy {
           role: pack.role,
           lineId: r.lineId,
           spokenLanguage: r.spokenLanguage ?? 'ig-NG',
-          ig: line.ig,
+          ...(pack.language
+            ? { translation: line.translation }
+            : { ig: line.ig }),
           en: line.en,
           direction: line.direction,
           mode: r.mode,

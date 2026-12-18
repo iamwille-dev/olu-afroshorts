@@ -35,12 +35,14 @@ import {
 } from "lucide-react";
 import { Logo, StudioHeader } from "./studio-header";
 
-import {
-  prompts as spokenPrompts,
-  languages,
-  type SpokenLanguage,
-} from "./spoken";
-type Line = { en: string; ig: string; direction: string };
+const names = new Intl.DisplayNames("en", { type: "language" });
+const languageName = (code = "ig") => names.of(code) ?? code;
+type Line = {
+  en: string;
+  ig?: string;
+  translation?: string;
+  direction: string;
+};
 type Brief = {
   title: string;
   description: string;
@@ -57,6 +59,7 @@ const labels = {
 };
 type Script = Content & {
   id: string;
+  language?: string;
   version: number;
   status: keyof typeof labels;
   updatedAt: string;
@@ -77,9 +80,9 @@ type Props = {
   busy: boolean;
   error: string;
 };
-const blank = (): Line => ({ en: "", ig: "", direction: "" });
+const blank = (): Line => ({ en: "", direction: "" });
 const complete = (l: Line) =>
-  Boolean(l.en.trim() && l.ig.trim() && l.direction.trim());
+  Boolean(l.en.trim() && (l.translation ?? l.ig)?.trim() && l.direction.trim());
 const number = (n: number) => String(n + 1).padStart(2, "0");
 const amount = (k: number) =>
   "₦" + (k / 100).toLocaleString("en-NG", { maximumFractionDigits: 2 });
@@ -92,7 +95,7 @@ const content = ({ title, role, description, rateKobo, lines }: Content) => ({
 });
 const message = (err: unknown) =>
   err instanceof Error ? err.message : "Connection failed. Try again.";
-async function write(path: string, data: object): Promise<Script> {
+async function write<T = Script>(path: string, data: object): Promise<T> {
   const res = await fetch("/api/v1/scripts" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -258,7 +261,8 @@ function BriefForm({
           </label>
         )}
         <p>
-          Igbo and Nigerian English · Private pilot · Rates are examples only.
+          {languageName(initial?.language)} and Nigerian English · Private pilot
+          · Rates are examples only.
         </p>
         {error && (
           <div className="notice" role="alert">
@@ -291,6 +295,97 @@ function Badge({ status }: { status: Script["status"] }) {
     </span>
   );
 }
+function AddLanguage({
+  close,
+  done,
+  count,
+}: {
+  close: () => void;
+  done: (language: string, drafts: Script[]) => void;
+  count: number;
+}) {
+  const [choice, choose] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, fail] = useState("");
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const language =
+      choice === "other" ? new FormData(e.currentTarget).get("code") : choice;
+    setBusy(true);
+    try {
+      const result = await write<{ language: string; drafts: Script[] }>(
+        "/languages",
+        { language },
+      );
+      done(result.language, result.drafts);
+    } catch (err) {
+      fail(message(err));
+      setBusy(false);
+    }
+  }
+  return (
+    <Modal title="Add language" close={close} busy={busy}>
+      <form onSubmit={submit}>
+        <label>
+          Target language
+          <select
+            required
+            value={choice}
+            onChange={(e) => choose(e.target.value)}
+            disabled={busy}
+          >
+            <option value="" disabled>
+              Choose a language
+            </option>
+            {["bin", "efi", "ff", "ha", "ibb", "kr", "pcm", "tiv", "yo"].map(
+              (code) => (
+                <option key={code} value={code}>
+                  {languageName(code)}
+                </option>
+              ),
+            )}
+            <option value="other">Other language</option>
+          </select>
+        </label>
+        {choice === "other" && (
+          <label>
+            Language code
+            <input
+              name="code"
+              required
+              pattern="[a-zA-Z]{2,3}"
+              maxLength={3}
+              placeholder="Two or three letters, e.g. fr"
+              disabled={busy}
+            />
+          </label>
+        )}
+        <p>
+          Copy briefs, rates, English lines and directions from all {count}{" "}
+          original {count === 1 ? "audition" : "auditions"} in your library.
+          Translations start blank. Existing translations are skipped.
+        </p>
+        <p>
+          Once published, performers record the new language with English for
+          reference.
+        </p>
+        {error && (
+          <div className="notice" role="alert">
+            {error}
+          </div>
+        )}
+        <div className="actions">
+          <button type="button" onClick={close} disabled={busy}>
+            Cancel
+          </button>
+          <button className="primary" disabled={busy}>
+            {busy ? "Creating…" : "Create drafts"}
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
 export function Scripts({
   library,
   setLibrary,
@@ -303,6 +398,9 @@ export function Scripts({
   openData,
 }: Props) {
   const [current, open] = useState(""),
+    [adding, add] = useState(false),
+    [language, selectLanguage] = useState(""),
+    [notice, announce] = useState(""),
     [creating, create] = useState(false),
     [query, search] = useState(""),
     [status, filter] = useState("all");
@@ -315,8 +413,11 @@ export function Scripts({
       scripts: [s, ...library.scripts.filter((x) => x.id !== s.id)],
     });
   }
+  const targets = [...new Set(library.scripts.map((s) => s.language ?? "ig"))];
+  const originals = library.scripts.filter((s) => !s.language).length;
   const list = library.scripts.filter(
     (s) =>
+      (!language || (s.language ?? "ig") === language) &&
       (status === "all" || s.status === status) &&
       [s.title, s.role, s.description]
         .join(" ")
@@ -332,6 +433,8 @@ export function Scripts({
         reviewer={reviewer}
         close={() => {
           open("");
+          announce("");
+          if (language) selectLanguage(active.language ?? "ig");
           filter("all");
           search("");
           void refresh();
@@ -357,19 +460,27 @@ export function Scripts({
             <h1>{editor ? "Audition scripts" : "Script review"}</h1>
             <p>
               {editor
-                ? "Write both spoken versions, direct each line and publish approved scripts."
+                ? "Write dialogue, direct each line and review translations."
                 : "Check meaning, natural phrasing, spelling and performance direction."}
             </p>
           </div>
           {editor && (
-            <button
-              className="primary"
-              disabled={busy}
-              onClick={() => create(true)}
-            >
-              <Plus />
-              New audition
-            </button>
+            <div className="script-actions">
+              {originals > 0 && (
+                <button disabled={busy} onClick={() => add(true)}>
+                  <Languages />
+                  Add language
+                </button>
+              )}
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => create(true)}
+              >
+                <Plus />
+                New audition
+              </button>
+            </div>
           )}
         </div>
         {error && (
@@ -414,6 +525,23 @@ export function Scripts({
                   aria-label="Search scripts"
                 />
               </div>
+              {targets.length > 1 && (
+                <select
+                  aria-label="Filter by language"
+                  value={language}
+                  onChange={(e) => {
+                    selectLanguage(e.target.value);
+                    announce("");
+                  }}
+                >
+                  <option value="">All languages</option>
+                  {targets.map((code) => (
+                    <option key={code} value={code}>
+                      {languageName(code)}
+                    </option>
+                  ))}
+                </select>
+              )}
               <select
                 aria-label="Filter scripts"
                 value={status}
@@ -427,6 +555,7 @@ export function Scripts({
                 ))}
               </select>
             </div>
+            {notice && <p role="status">{notice}</p>}
             {!list.length && <p>No matching scripts</p>}
             {list.map((s) => (
               <button
@@ -442,8 +571,8 @@ export function Scripts({
                   {s.title}
                   <small>
                     {s.role} · {s.lines.length}{" "}
-                    {s.lines.length === 1 ? "line" : "lines"} · Igbo and
-                    Nigerian English
+                    {s.lines.length === 1 ? "line" : "lines"} ·{" "}
+                    {languageName(s.language)} and Nigerian English
                   </small>
                 </span>
                 <Badge status={s.status} />
@@ -460,6 +589,28 @@ export function Scripts({
           </>
         )}
       </div>
+      {adding && (
+        <AddLanguage
+          count={originals}
+          close={() => add(false)}
+          done={(code, drafts) => {
+            setLibrary({
+              ...library,
+              scripts: [...drafts, ...library.scripts],
+            });
+            selectLanguage(code);
+            search("");
+            filter("all");
+            add(false);
+            announce(
+              drafts.length
+                ? `Created ${drafts.length} ${languageName(code)} ${drafts.length === 1 ? "draft" : "drafts"}.`
+                : `All auditions already have a ${languageName(code)} version.`,
+            );
+            if (!drafts.length) void refresh();
+          }}
+        />
+      )}
       {creating && (
         <BriefForm
           close={() => create(false)}
@@ -482,7 +633,7 @@ const prompts = {
   ],
   approve: [
     "Approve script",
-    "Check the spoken Nigerian English and Igbo, spelling and performance directions for every line. The editor can then publish this version.",
+    "Check both spoken versions, spelling and performance directions for every line. Approval locks this version.",
   ],
   return: ["Request changes", "Tell the editor which lines need work and why."],
   publish: [
@@ -505,7 +656,10 @@ function Room({
   close: () => void;
   record: (s: Script) => void;
 }) {
-  const [previewLanguage, preview] = useState<SpokenLanguage>("ig-NG");
+  const target = languageName(initial.language);
+  const field = initial.language ? "translation" : "ig";
+  const targetCode = initial.language ?? "ig-NG";
+  const [previewLanguage, preview] = useState(targetCode);
   const [doc, setDoc] = useState(initial),
     [index, setIndex] = useState(0),
     [dirty, mark] = useState(false),
@@ -521,6 +675,7 @@ function Room({
     editor && (doc.status === "draft" || doc.status === "changes");
   const reviewing = reviewer && doc.status === "submitted";
   const selected = doc.lines[index];
+  const translated = selected?.[field] ?? "";
   const ready = doc.lines.filter(complete).length;
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -553,13 +708,13 @@ function Room({
     const tone = /[\u0300-\u036f]/.test(char);
     const start = tone ? box.selectionEnd : box.selectionStart,
       end = box.selectionEnd;
-    if (tone && (!start || !/[\p{L}\p{M}]/u.test(selected.ig[start - 1]))) {
+    if (tone && (!start || !/[\p{L}\p{M}]/u.test(translated[start - 1]))) {
       box.focus();
       return;
     }
-    const value = selected.ig.slice(0, start) + char + selected.ig.slice(end);
+    const value = translated.slice(0, start) + char + translated.slice(end);
     if (value.length > 300) return;
-    modify("ig", value);
+    modify(field, value);
     box.focus();
     requestAnimationFrame(() =>
       box.setSelectionRange(start + char.length, start + char.length),
@@ -700,7 +855,7 @@ function Room({
               className="primary"
               title={
                 ready !== doc.lines.length
-                  ? "Complete the English, Igbo and performance direction for every line."
+                  ? `Complete the English, ${target} and performance direction for every line.`
                   : undefined
               }
               disabled={saving || busy || !ready || ready !== doc.lines.length}
@@ -782,7 +937,7 @@ function Room({
             <div className="between">
               <div className="eyebrow">
                 <Languages />
-                Igbo and Nigerian English
+                {target} and Nigerian English
               </div>
               <button onClick={() => show("preview")}>
                 <Smartphone />
@@ -881,20 +1036,21 @@ function Room({
                   </label>
                   <label>
                     <Languages />
-                    Conversational Igbo
+                    Conversational {target}
                     <textarea
                       rows={2}
                       className="spoken"
-                      lang="ig"
+                      lang={targetCode}
+                      dir="auto"
                       ref={ig}
-                      value={selected.ig}
+                      value={translated}
                       readOnly={!editable}
                       maxLength={300}
-                      onChange={(e) => modify("ig", e.target.value)}
+                      onChange={(e) => modify(field, e.target.value)}
                       placeholder="Write it as the character would say it."
                     />
                   </label>
-                  {editable && (
+                  {editable && !doc.language && (
                     <div className="glyphs" aria-label="Igbo characters">
                       {Array.from("ịọụṅỊỌỤṄ").map((c) => (
                         <button
@@ -965,26 +1121,25 @@ function Room({
               Recording language
               <select
                 value={previewLanguage}
-                onChange={(e) => preview(e.target.value as SpokenLanguage)}
+                onChange={(e) => preview(e.target.value)}
               >
-                {languages.map((l) => (
-                  <option key={l} value={l}>
-                    {spokenPrompts[l].label}
-                  </option>
-                ))}
+                <option value={targetCode}>{target}</option>
+                {!doc.language && (
+                  <option value="en-NG">Nigerian English</option>
+                )}
               </select>
             </label>
-            <h2 lang={previewLanguage}>
-              {selected[spokenPrompts[previewLanguage].field] ||
-                spokenPrompts[previewLanguage].label + " line"}
+            <h2 lang={previewLanguage} dir="auto">
+              {previewLanguage === targetCode
+                ? translated || target + " line"
+                : selected.en || "Nigerian English line"}
             </h2>
-            {languages
-              .filter((l) => l !== previewLanguage)
-              .map((l) => (
-                <p key={l} lang={l}>
-                  {selected[spokenPrompts[l].field]}
-                </p>
-              ))}
+            <p
+              lang={previewLanguage === targetCode ? "en-NG" : targetCode}
+              dir="auto"
+            >
+              {previewLanguage === targetCode ? selected.en : translated}
+            </p>
             <div>
               <Clapperboard />
               {selected.direction || "Performance direction"}
@@ -999,14 +1154,24 @@ function Room({
             {doc.title} ·{" "}
             {action === "remove"
               ? "Line " + number(index)
-              : doc.lines.length + " lines · Igbo and Nigerian English"}
+              : doc.lines.length +
+                " lines · " +
+                target +
+                " and Nigerian English"}
           </p>
           <p>{prompts[action][1]}</p>
-          {action === "publish" && (
+          {action === "publish" && doc.language && (
+            <p>
+              Only {target} will be recorded. English is for reference. These
+              takes are for private review and are outside the current
+              commercial voice license.
+            </p>
+          )}
+          {action === "publish" && !doc.language && (
             <strong>
               {amount(doc.rateKobo * doc.lines.length)} per language ·{" "}
-              {amount(doc.rateKobo * doc.lines.length * languages.length)} for
-              both per performer
+              {amount(doc.rateKobo * doc.lines.length * 2)} for both per
+              performer
             </strong>
           )}
           {action === "return" && (

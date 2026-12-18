@@ -135,7 +135,9 @@ export function Button({
 export function Page({
   children,
   foot,
+  pinned = false,
 }: {
+  pinned?: boolean;
   children: React.ReactNode;
   foot?: React.ReactNode;
 }) {
@@ -149,12 +151,17 @@ export function Page({
         contentContainerStyle={{ padding: 16, gap: 16, flexGrow: 1 }}
       >
         {children}
-        {foot && (
+        {foot && !pinned && (
           <View style={{ marginTop: "auto", gap: 12, paddingTop: 10 }}>
             {foot}
           </View>
         )}
       </ScrollView>
+      {pinned && foot && (
+        <View style={{ padding: 16, borderTopWidth: 1, borderColor: edge }}>
+          {foot}
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }

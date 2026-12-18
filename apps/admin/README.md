@@ -2,6 +2,12 @@
 
 The Next.js review workspace lives at [ÓLÚ Studio](https://olu.afroshorts.tv/studio). Sign in with a Studio account. Actor sessions cannot access review routes. Choose a take to compare its performance with the script in the recorded language, the other language for reference and the director’s note. Refresh the queue after new uploads. Approvals and rejections are final in the pilot. A rejection requires a reason. Approving licensed audio accrues the listed fee. Decisions alone grant no training rights.
 
+## Add a script language
+
+In **Scripts**, choose **Add language**, pick a language or enter a supported two or three letter language code under **Other language**, then choose **Create drafts**. Editors copy their own original auditions. Admins copy all originals and each editor keeps ownership of their scripts. Search and status filters do not limit the batch.
+
+Each draft starts with the current brief, rate, English lines and directions. Fill in the blank translations and send them for review. Use the language filter to switch between versions. Repeat **Add language** to copy new auditions. Existing translations stay untouched, even if the original changed. After approval, publish each translation independently. Updated mobile clients discover it on their next catalog refresh. Performers record the target language with English for reference. New languages are for private review only under the current voice license.
+
 ## Recording data
 
 Admins can open [Data](https://olu.afroshorts.tv/studio#data) to inspect recording metadata and export filtered rows. The totals reflect the current filters across every page. Open a script title for receipt and audio details. Speaker codes are pseudonyms. Treat downloads as confidential.

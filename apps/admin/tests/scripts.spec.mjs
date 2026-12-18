@@ -174,5 +174,75 @@ test("admin edits and reviews a script in one session", async ({ page }) => {
   await click("Send for review", dialog);
   await click("Approve script");
   await click("Approve script", dialog);
-  await expect(page.getByRole("button", { name: "Publish audition" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Publish audition" }),
+  ).toBeVisible();
+  await click("Scripts");
+  await click("Add language");
+  await page.getByLabel("Target language").selectOption("other");
+  await page.getByLabel("Language code").fill("ha");
+  await click("Create drafts");
+  await page.locator(".script-row").filter({ hasText: "The visit" }).click();
+  await page.getByLabel("Conversational Hausa").fill("Barka da zuwa.");
+  await click("Send for review");
+  await click("Send for review", dialog);
+  await click("Approve script");
+  await click("Approve script", dialog);
+  await click("Publish audition");
+  await expect(dialog).toContainText("Only Hausa will be recorded");
+  await click("Publish audition", dialog);
+  await expect(page.getByText("Published to the mobile app")).toBeVisible();
+});
+
+test("clone the audition library and edit a new language independently", async ({
+  page,
+}) => {
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await page.goto(origin + "/studio");
+  await page.getByLabel("Email address").fill("editor@olu.test");
+  await page.getByLabel("Password").fill("OluDemo2026!");
+  await click("Sign in");
+  await click("New audition");
+  await page.getByLabel("Audition title").fill("Morning greeting");
+  await page.getByLabel("Character").fill("Neighbor");
+  await page.getByLabel("Scene context").fill("At the gate.");
+  await page.getByLabel("English lines").fill("Good morning.");
+  await click("Create audition");
+  await page.getByLabel("Conversational Igbo").fill("Ụtụtụ ọma.");
+  await page.getByLabel("Performance direction").fill("Wave.");
+  await click("Scripts");
+  await click("Add language");
+  await page.getByLabel("Target language").selectOption("yo");
+  await click("Create drafts");
+  await expect(page.getByLabel("Filter by language")).toHaveValue("yo");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: test.info().outputPath("language.png") });
+  expect(
+    await page.evaluate(() => document.body.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  const open = () =>
+    page.locator(".script-row").filter({ hasText: "Morning greeting" }).click();
+  await open();
+  await expect(page.getByLabel("Nigerian English")).toHaveValue(
+    "Good morning.",
+  );
+  await expect(page.getByLabel("Performance direction")).toHaveValue("Wave.");
+  const translation = page.getByLabel("Conversational Yoruba");
+  await expect(translation).toHaveValue("");
+  await translation.fill("Ẹ káàárọ̀.");
+  await click("Scripts");
+  await page.reload();
+  await page.getByLabel("Filter by language").selectOption("yo");
+  await open();
+  await expect(translation).toHaveValue("Ẹ káàárọ̀.");
+  await click("Performer preview");
+  await expect(page.locator(".phone h2")).toHaveText("Ẹ káàárọ̀.");
+  await click("Close");
+  await click("Scripts");
+  await page.getByLabel("Filter by language").selectOption("ig");
+  await open();
+  await expect(page.getByLabel("Conversational Igbo")).toHaveValue(
+    "Ụtụtụ ọma.",
+  );
 });

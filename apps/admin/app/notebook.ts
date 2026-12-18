@@ -4,7 +4,7 @@ export type Recording = {
   packId: string;
   title: string;
   lineId: string;
-  locale: "ig-NG" | "en-NG";
+  locale: string;
   mode: "audio" | "video";
   seconds: number;
   codec: string | null;

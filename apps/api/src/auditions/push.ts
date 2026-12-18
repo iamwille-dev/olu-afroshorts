@@ -80,6 +80,18 @@ export class PushQueue {
         environment TEXT NOT NULL,account TEXT NOT NULL, locale TEXT NOT NULL,
         UNIQUE(token,environment)
       );
+    `)
+    if (
+      !this.db
+        .prepare(
+          "SELECT 1 FROM pragma_table_info('push_devices') WHERE name='allLanguages'",
+        )
+        .get()
+    )
+      this.db.exec(
+        'ALTER TABLE push_devices ADD COLUMN allLanguages INTEGER NOT NULL DEFAULT 0',
+      )
+    this.db.exec(`
       CREATE INDEX IF NOT EXISTS push_owner ON push_devices(account);
       CREATE TABLE IF NOT EXISTS push_jobs(
         id INTEGER PRIMARY KEY AUTOINCREMENT,device INTEGER NOT NULL REFERENCES push_devices(device) ON DELETE CASCADE,
@@ -89,22 +101,27 @@ export class PushQueue {
       );
       CREATE INDEX IF NOT EXISTS push_due ON push_jobs(due);
       CREATE INDEX IF NOT EXISTS push_device ON push_jobs(device);
-      CREATE TRIGGER IF NOT EXISTS notify_publish AFTER INSERT ON script_versions WHEN NEW.action='publish'
+      DROP TRIGGER IF EXISTS notify_publish;
+      CREATE TRIGGER IF NOT EXISTS notify_language_publish AFTER INSERT ON script_versions WHEN NEW.action='publish'
       BEGIN
         INSERT INTO push_jobs(device,kind,packId,title)
-        SELECT device,'published',NEW.id,json_extract(NEW.snapshot,'$.title') FROM push_devices;
+        SELECT device,'published',NEW.id,json_extract(NEW.snapshot,'$.title') ||
+          coalesce(' · ' || json_extract(NEW.snapshot,'$.languageName'),'')
+        FROM push_devices WHERE allLanguages OR json_extract(NEW.snapshot,'$.language') IS NULL;
       END;
       DROP TRIGGER IF EXISTS notify_decision;
-      CREATE TRIGGER IF NOT EXISTS notify_spoken_decision AFTER INSERT ON decisions
+      DROP TRIGGER IF EXISTS notify_spoken_decision;
+      CREATE TRIGGER IF NOT EXISTS notify_language_decision AFTER INSERT ON decisions
       BEGIN
         INSERT INTO push_jobs(device,kind,packId,title,receiptId,lineId,feedback)
         SELECT p.device,NEW.status,r.packId,
           json_extract(c.manifest,'$.title') || ' · ' ||
           CASE json_extract(r.response,'$.spokenLanguage')
-            WHEN 'en-NG' THEN 'Nigerian English' ELSE 'Igbo' END,
+            WHEN 'en-NG' THEN 'Nigerian English' ELSE coalesce(json_extract(c.manifest,'$.languageName'),'Igbo') END,
           NEW.receiptId,r.lineId,NEW.reason
         FROM receipts r JOIN claims c USING(account,packId) JOIN push_devices p ON p.account=r.account
-        WHERE json_extract(r.response,'$.receiptId')=NEW.receiptId;
+        WHERE json_extract(r.response,'$.receiptId')=NEW.receiptId
+          AND (p.allLanguages OR json_extract(c.manifest,'$.language') IS NULL);
       END;
     `)
     if (this.transport) {
@@ -146,9 +163,15 @@ export class PushQueue {
           .run(key, environment, account)
         this.db
           .prepare(
-            'INSERT INTO push_devices(token,environment,account,locale) VALUES(?,?,?,?) ON CONFLICT(token,environment) DO UPDATE SET locale=excluded.locale',
+            'INSERT INTO push_devices(token,environment,account,locale,allLanguages) VALUES(?,?,?,?,?) ON CONFLICT(token,environment) DO UPDATE SET locale=excluded.locale,allLanguages=excluded.allLanguages',
           )
-          .run(key, environment, account, locale)
+          .run(
+            key,
+            environment,
+            account,
+            locale,
+            Number(body.languages === 'all'),
+          )
         this.db.exec('COMMIT')
       } catch (error) {
         this.db.exec('ROLLBACK')

@@ -1,0 +1,4538 @@
+[
+  {
+    "title": "Morning at home",
+    "role": "Housemate",
+    "description": "You are getting ready for work with a housemate who is still half asleep.",
+    "lines": [
+      {
+        "en": "Wake up.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It’s nearly seven.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Did you sleep well?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I barely slept.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "The alarm went off twice.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Where are my slippers?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Try under the bed.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "That towel is damp.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Use the blue one.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Who left this here?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I need the mirror.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Give me five minutes.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Your shirt is inside out.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Is it really?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Yes, look closely.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "My hair is still wet.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Leave the fan on.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Have you seen my belt?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Check the top drawer.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I’m leaving now.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 19000
+  },
+  {
+    "title": "Around the kitchen",
+    "role": "Home cook",
+    "description": "A friend helps you prepare lunch in a small kitchen.",
+    "lines": [
+      {
+        "en": "Wash your hands.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Pass the salt.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Just a pinch.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "That’s plenty.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Taste it first.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Is it too hot?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Blow on it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Try again.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It needs more pepper.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Slice these onions.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Mind your fingers.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Where’s the wooden spoon?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Stir from the bottom.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Cover the pot.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Turn it down.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Something smells good.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Are the beans soft?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Almost there.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Set the table.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Lunch is ready.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "Rain on the washing",
+    "role": "Neighbour",
+    "description": "You notice a storm approaching while a neighbour has clothes drying outside.",
+    "lines": [
+      {
+        "en": "Look up.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "See those clouds?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It’s getting dark.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I felt a drop.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Bring everything inside.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Start with the sheets.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "They’re still heavy.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Grab that end.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Watch the mud.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Where are the pegs?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "One fell off.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Leave it there.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Hurry, please.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Here comes the wind.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Hold on tight.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "My skirt flew away!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "There it is.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "What a downpour!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "We made it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "You’re soaked.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "On the football pitch",
+    "role": "Teammate",
+    "description": "You are playing a friendly evening match with neighbours. Call across a short distance without shouting.",
+    "lines": [
+      {
+        "en": "Over here!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "On your left!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "I’m free.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Pass it back.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Take your time.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Shoot now!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "So close!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "Was that a goal?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It hit the post.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Whose ball is it?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Our turn.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Mark that player.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Stay wide.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Keep moving.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Good save!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "What a pass!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "One more minute.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "We’re level.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Last chance.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Well played.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "At the fruit stall",
+    "role": "Fruit seller",
+    "description": "A customer wants a small selection of fruit for a journey.",
+    "lines": [
+      {
+        "en": "Fresh oranges!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "Come closer.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Which ones?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "These are sweeter.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Try a slice.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "How is it?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "A little sour?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Take this bunch.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "They ripen quickly.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Mangoes too?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Four for a thousand.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Pick any four.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "That one is bruised.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Here’s another.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Do you need change?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I have some.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "One bag or two?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Hold it underneath.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Enjoy your fruit.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Come again.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "A quick fitting",
+    "role": "Shoe seller",
+    "description": "Your customer is comparing two pairs of sandals in the shop.",
+    "lines": [
+      {
+        "en": "What size?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Sit here.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Try these on.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Both feet, please.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "How’s the fit?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "A bit loose?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Walk around.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Do they rub?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Let’s try brown.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Same price.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "These feel softer.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Bend your toes.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Better now?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Check the sole.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It’s real leather.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Which pair wins?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The black ones?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Excellent choice.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Keep the box.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Wear them well.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "Finding a photograph",
+    "role": "Family friend",
+    "description": "An old friend is showing you a box of family photographs.",
+    "lines": [
+      {
+        "en": "Who’s this?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "That’s your father?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "He looks young.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "And the baby?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I recognize her.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Look at those cheeks!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "Where was this taken?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Near the river?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I remember now.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Turn it over.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "There’s a date.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "What does it say?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "June, nineteen ninety.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "We were neighbours then.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "What a small world!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "Is that me?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "What was I wearing?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Don’t laugh.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "May I keep it?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ll make a copy.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "Missing the turn",
+    "role": "Passenger",
+    "description": "You guide a friend through a busy junction from the passenger seat.",
+    "lines": [
+      {
+        "en": "Slow down.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Which lane?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Keep right.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "See the sign?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Straight ahead.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Wait for the light.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It’s green.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Go past the bank.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "There’s our turn.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "We missed it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Don’t worry.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Keep going.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Another junction is coming.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Can we turn here?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Yes, we can.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Watch that bicycle.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Almost home.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Stop by the tree.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "This is it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Thanks for the ride.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "Checking the sound",
+    "role": "Sound technician",
+    "description": "A colleague is helping you test a microphone in an empty hall.",
+    "lines": [
+      {
+        "en": "Can you hear me?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Testing, one, two.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Any echo?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Move a little closer.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "That’s too close.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Step back.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Speak normally.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Much better.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Is it recording?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The light is blinking.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Try the other cable.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "There’s a buzz.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Listen carefully.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It’s gone now.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Say your name.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Once more, please.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "How’s the volume?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Clear enough.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "We’re all set.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Thank you, everyone.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "A call from home",
+    "role": "Adult child",
+    "description": "Your parent calls unexpectedly while you are on a break.",
+    "lines": [
+      {
+        "en": "Hello, Mum.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Is everything alright?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’m at work.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Yes, I ate.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Rice and beans.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "How’s Dad?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Still asleep?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Let him rest.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "And the others?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "That’s good news.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "When did she arrive?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Yesterday evening?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Nobody told me.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I miss you all.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Put her on.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Can she hear me?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Happy birthday!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "What a surprise!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "My break is over.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I’ll call tonight.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "Choosing colours",
+    "role": "Painter",
+    "description": "You are choosing wall colours with a customer in an empty room.",
+    "lines": [
+      {
+        "en": "Which wall first?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Face the window.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "See the difference?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "This is cream.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "That’s pale yellow.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Too bright?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Try something darker.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "How about green?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Not that shade.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "A little lighter.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I like this.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "What about you?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Let it dry.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It changes colour.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Now compare them.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "They’re quite close.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Blue feels cooler.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Let’s choose blue.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Just one coat?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Two would be better.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "A quiet goodbye",
+    "role": "Host",
+    "description": "Your closest friend is leaving after a long visit. Speak softly at the gate.",
+    "lines": [
+      {
+        "en": "Must you go?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It’s still early.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Stay a little longer.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I understand.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Where’s your scarf?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You forgot this.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Keep it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "It’s yours now.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Give me a hug.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I’ll miss you.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Write to me.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Promise?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I mean it.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Take good care.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Greet your family.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Don’t forget us.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Your taxi is here.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Go on.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "I’ll wait here.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Goodbye, my friend.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      }
+    ],
+    "rateKobo": 18000
+  },
+  {
+    "title": "The attendance book",
+    "role": "Course coordinator",
+    "description": "You are welcoming adult learners to a workshop. Speak the names clearly in ordinary sentences.",
+    "lines": [
+      {
+        "en": "Adaeze is taking attendance at the door.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Has Chinedu signed the book yet?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I saved a seat for Ifeoma.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Emeka and Uche came together this morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Who is sharing a table with Ngozi?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Please give Chiamaka the spare pen.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Obinna has a question about the timetable.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is Nkem here for the afternoon session?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I think Ogechi left her notebook behind.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Kelechi will show you where to sit.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please check the spelling of Chukwudi’s surname.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Amarachi prefers to sit near the front.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did Somto bring the printed copies?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I haven’t heard from Onyeka today.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Chisom is coming all the way from Aba.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Nneka, could you read the first paragraph?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Ebuka has offered to take notes.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please welcome our newest member, Oluchi.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I’ll hand over to Chinonso shortly.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Thank you for joining us, Mrs Okafor.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Journeys across the southeast",
+    "role": "Booking clerk",
+    "description": "Travellers at a motor park are asking about destinations and departure times.",
+    "lines": [
+      {
+        "en": "The first bus to Owerri has left.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Are you travelling to Abakaliki today?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Our driver knows the road to Nsukka.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This ticket is for Onitsha, Madam.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The bus from Umuahia is running late.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We stop in Awka for twenty minutes.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How far is Nnewi from here?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You can change buses at Okigwe.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Two passengers are waiting for the Orlu bus.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The road through Agulu is open again.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did you leave your bag in Afikpo?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "A driver from Oji River called earlier.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’re expecting visitors from Ekwulobia this afternoon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is anyone here going to Arochukwu?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The next stop after this is Ihiala.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please collect your parcel in Abagana.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We only go to Udi on Saturdays.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your brother is waiting at the Aba terminal.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A return ticket to Enugu costs less.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Which route would you prefer to take?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "At the ticket window",
+    "role": "Ticket seller",
+    "description": "A theatre guest is choosing tickets and checking the cost. Read the amounts conversationally.",
+    "lines": [
+      {
+        "en": "A single ticket costs five hundred naira.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How many adults are in your group?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Children under five get in free.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Two adults would pay one thousand naira.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The front row costs twice as much.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We have exactly eleven seats left.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Seats thirteen and fourteen are together.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like the last three seats?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Your total comes to four thousand five hundred naira.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I can give you two hundred naira in change.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Have you got a fifty naira note?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You gave me an extra hundred naira.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s a ten percent discount for groups.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That offer starts on the first of July.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The second show starts at half past six.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please arrive at least fifteen minutes early.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The doors close at a quarter to seven.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your ticket number is zero four eight.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Show this slip at entrance number two.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The performance lasts an hour and a half.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Moving an appointment",
+    "role": "Receptionist",
+    "description": "A client needs to change a booking. Confirm the calendar details aloud.",
+    "lines": [
+      {
+        "en": "What day works best for you?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Monday morning is already fully booked.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Could you come on Tuesday instead?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I have an opening at nine thirty.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Wednesday is the last day of April.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’re closed on the first of May.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The next available Friday is the ninth.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would the following week be too late?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Our earliest appointment is at eight o’clock.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We usually break for lunch at noon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Shall I put you down for Thursday?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Do you mean this week or next week?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It’s the third Saturday of the month.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We close an hour earlier on Saturdays.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Sunday appointments are available by request.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your last visit was in December.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’ll send a reminder the day before.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can reschedule up to twenty-four hours ahead.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please check the date on your card.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ve moved your appointment to the afternoon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Weights and measures",
+    "role": "Food vendor",
+    "description": "You are weighing ingredients for a customer stocking a small restaurant.",
+    "lines": [
+      {
+        "en": "How much rice do you need today?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "This bag holds twenty-five kilograms of rice.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Half a bag should be enough.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you prefer a smaller measure?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I sell the beans by the cup.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Three cups will fill that bowl.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The empty container weighs two hundred grams.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let me set the scale to zero.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That’s just over a kilo of flour.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Should I take a little out?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You asked for a quarter kilo of ginger.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This bottle holds a litre of oil.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ve got half a litre left.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "These eggs come in trays of thirty.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A dozen eggs will cost you less.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How many bunches of vegetables should I wrap?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "There are six packets in each carton.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You’ll need twice that amount for fifty guests.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll put the heavier items underneath.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please check the weight before you leave.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Making a transfer",
+    "role": "Shopkeeper",
+    "description": "A customer is paying electronically. Use everyday language for app and payment terms.",
+    "lines": [
+      {
+        "en": "The network is a bit slow today.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did you choose the right bank?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "My business name should appear on your screen.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please check the amount before you continue.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Keep your PIN to yourself.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Has the money left your account?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I haven’t received an alert yet.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can sit while we wait.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s no need to send it twice.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "What does the transaction status say?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It still says the transfer is pending.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let me check my balance again.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The last payment came in at noon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can you see a reference number?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ll write it on the receipt.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your payment has just come through.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "It arrived a minute after the message.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like a printed receipt?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I can send a copy by email.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Thank you for waiting so patiently.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 21000
+  },
+  {
+    "title": "Working from a phone",
+    "role": "Colleague",
+    "description": "A teammate is joining a remote meeting for the first time. Keep familiar software names natural.",
+    "lines": [
+      {
+        "en": "I sent the link through WhatsApp.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Check the message above the photo.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can you open it in Chrome?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The meeting starts in ten minutes.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Tap the little microphone at the bottom.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I think your microphone is still muted.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your camera is pointing at the ceiling.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We can see you clearly now.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Could you switch off the background music?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ll share my screen in a moment.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is the writing large enough to read?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The first slide shows our weekly sales.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please type your question in the chat.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I lost you for a few seconds.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Try switching from Wi-Fi to mobile data.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can leave your camera off.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll send the PDF after the meeting.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did the file finish downloading?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Save a copy in Google Drive.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let’s pick this up again tomorrow.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "At the charging kiosk",
+    "role": "Kiosk attendant",
+    "description": "A regular customer has brought a phone with a faulty charger.",
+    "lines": [
+      {
+        "en": "What happened to your old charger?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "This cable is frayed at the end.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can I see the charging port?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The plug doesn’t fit this model.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I have a shorter cable that fits.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your battery is down to three percent.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How soon do you need the phone?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "It should last until you get home.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please take a numbered tag with you.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll keep the phone behind the counter.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Our power went out an hour ago.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The solar panel is working well today.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That blinking light belongs to the speaker.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is this your black power bank?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I thought you brought a white one.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The battery is almost half full now.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like another ten minutes?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You can test the cable here.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your tag matches the number on this shelf.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Remember to take your adapter too.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Renting a room",
+    "role": "Prospective tenant",
+    "description": "You are inspecting a room with the caretaker before deciding whether to rent it.",
+    "lines": [
+      {
+        "en": "How long has this room been empty?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Does the rent include the service charge?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Who looks after the water pump?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I work from home most days.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is the street usually this quiet?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "May I open the other window?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "There’s a damp patch near the ceiling.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "When was the roof last repaired?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Do both rooms share a meter?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Where can I hang my clothes outside?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’d like to measure the doorway.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My wardrobe is wider than it looks.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is there space for a small fridge?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "How often do you empty the bins?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Can visitors park inside the compound?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’d prefer a room on the ground floor.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "What time do you lock the gate?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Could I see the agreement first?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ll discuss it with my sister tonight.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "May we come back on Saturday morning?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "At the furniture workshop",
+    "role": "Carpenter",
+    "description": "A couple have asked you to make a table for a small dining room.",
+    "lines": [
+      {
+        "en": "How many people usually eat together?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "A round table might suit you better.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This sample shows the natural wood colour.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Feel how smooth the edge is.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like the corners rounded off?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I can make the legs slightly shorter.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "What height are your dining chairs?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We’ll need room to pull them out.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The tabletop is about a metre wide.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll measure the doorway before cutting anything.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That design uses more wood than this one.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The wider boards came in yesterday.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Do you want a drawer on each side?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The handles come in silver or brass.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll show you how the extension works.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This section folds neatly under the top.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can fit two more people here.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The finish takes a few days to dry.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll send you a photograph before delivery.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Where should we put the matching bench?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "From seed to harvest",
+    "role": "Grower",
+    "description": "A visitor is walking through your vegetable garden and asking about the work.",
+    "lines": [
+      {
+        "en": "We planted these seeds after the first rain.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can you see the tiny green shoots?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Those leaves belong to the pumpkin vine.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The okra is flowering earlier this year.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We weed the beds by hand.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My sister tends the tomatoes over there.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "These sticks keep the stems upright.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Which vegetables grow well near your house?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The soil stays damp under the leaves.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We collect rainwater in that old drum.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The goats used to eat everything here.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That’s why we put up the fence.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I pick the peppers before the sun gets hot.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This basket is for the morning market.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The smaller ones are for our stew.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Some of the fruit fell overnight.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We save seeds from the strongest plants.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like to plant a row?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Make a little hole with your thumb.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Come back next month and see the difference.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "On the riverbank",
+    "role": "Fishing partner",
+    "description": "You are sorting the morning catch with someone who grew up fishing beside you.",
+    "lines": [
+      {
+        "en": "The river rose again last night.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Look where the water reached the grass.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Our canoe is tied to that stump.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Who moved the paddles into the shade?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I saw your brother downstream earlier.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He was mending a hole in his net.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We caught more fish here last season.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This one is too small to keep.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let it go near the reeds.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How many baskets have we filled?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "There’s still space in the yellow basin.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The fish seller will be here soon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She usually comes with her eldest son.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I can hear a boat around the bend.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That engine sounds just like his.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Wave so they know where we are.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let’s agree on a price first.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’ll share the money after the sale.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Keep two fish aside for my mother.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She’s making pepper soup this evening.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "The school open day",
+    "role": "Teacher",
+    "description": "You show a parent around an exhibition of work by the class.",
+    "lines": [
+      {
+        "en": "Your daughter made this map herself.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She drew every road from memory.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can you find your house on it?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The red line marks her walk to school.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She even included the little roadside shops.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This term we’ve been learning about distance.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Each child measured a different part of the playground.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "They worked in groups of four.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Some used string and others counted steps.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Which method do you think worked best?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Let me show you their results.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This chart took a week to finish.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your daughter explained it to the class.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She spoke clearly and answered every question.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’d love to hear her present it again.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The next exhibition will be in March.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Families can bring objects from home.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "An old clock would be perfect.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please write your name in the visitors’ book.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Thank you for making time to come.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Inside the library",
+    "role": "Librarian",
+    "description": "A new reader wants to borrow a book and learn how the library works.",
+    "lines": [
+      {
+        "en": "What kind of stories do you enjoy?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Have you read anything by this author?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Her first novel is on loan.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The second one is on that shelf.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We arrange the books by surname.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You’ll find poetry near the window.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Some of these stories are in Igbo.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like a book with illustrations?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "You can borrow three books at once.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Your card is valid for a year.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please bring the books back in two weeks.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The return date is stamped inside.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We can renew them over the phone.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Someone else has reserved this particular copy.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll put your name on the waiting list.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The reading room is upstairs on the right.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please keep your phone on silent.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We hold a discussion here every month.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "New members are welcome to join us.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let me know how the story ends.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Community meeting",
+    "role": "Secretary",
+    "description": "You are guiding neighbours through a short meeting about keeping the street clean.",
+    "lines": [
+      {
+        "en": "Can we settle down and begin?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Who has a copy of the minutes?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We agreed to meet twice a month.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Does anyone remember the exact date?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ll correct that before we continue.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Our first item is the blocked drain.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Three households reported flooding last week.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Has anyone spoken to the council?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Please let her finish her point.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We have two suggestions on the table.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Who supports the first suggestion?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I count eight hands on this side.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did I miss anyone at the back?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The second suggestion has more support.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’ll need volunteers from every street.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please choose a day that suits you.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll read out the names in order.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can somebody bring an extra wheelbarrow?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Our next meeting is in two weeks.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That brings us to the end.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 21000
+  },
+  {
+    "title": "A radio weather report",
+    "role": "Local presenter",
+    "description": "Read a fictional community weather bulletin with a calm, clear broadcast voice.",
+    "lines": [
+      {
+        "en": "Good evening to everyone listening at home.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Here’s the outlook for the weekend.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Most of the morning will be cloudy.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A light breeze is blowing from the east.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The temperature is twenty-six degrees in the shade.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "It was warmer at this time yesterday.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A few showers are expected after lunch.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The heaviest rain will fall near the hills.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Skies should clear by late afternoon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Parts of the valley may see some mist.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The night will be cool and dry.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Tomorrow begins with a little more sunshine.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Expect a warm afternoon across the city.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s a chance of thunder towards evening.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Sunday looks like the driest day of all.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Listeners in the north are already reporting sunshine.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "What’s the weather like where you are?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Send us a message with your location.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’ll be back with another update at six.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Enjoy the rest of your evening.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Commentary from the stands",
+    "role": "Local sports presenter",
+    "description": "Describe an imaginary match to radio listeners. Let the pace follow the action while keeping the words clear.",
+    "lines": [
+      {
+        "en": "The teams are walking onto the pitch.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The home side is wearing white today.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Their captain has won the toss.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There goes the opening whistle.",
+        "ig": "",
+        "direction": "Keep it brief and conversational. Finish the last word clearly."
+      },
+      {
+        "en": "Both teams are taking their time.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A long pass finds the left winger.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She turns and beats the first defender.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Who’s waiting for her in the middle?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The keeper comes out to meet the ball.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That was a very close call.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’re still waiting for the first goal.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s a change on the far side.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Number nine is coming off the bench.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Her first touch takes her past two players.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She sends the ball across the goal.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "It’s in the back of the net!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "Listen to that crowd behind me!",
+        "ig": "",
+        "direction": "Let the emphasis come through without raising your volume too far."
+      },
+      {
+        "en": "The visitors lead by a single goal.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We have three minutes of added time.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That’s the final whistle here in Aba.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Remembering and correcting",
+    "role": "Family archivist",
+    "description": "You are checking a family history with a cousin. Put the emphasis on the detail being corrected.",
+    "lines": [
+      {
+        "en": "It was my aunt who taught me to swim.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My uncle taught me to ride a bicycle.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We lived upstairs, above the grocery shop.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The shop belonged to our neighbour.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I was six when we moved there.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My sister was nearly nine by then.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We went to different schools that year.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I walked to school with my cousins.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "It was the youngest boy who got lost.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He found us before we found him.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That happened in August, after the holidays began.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "We were visiting our grandfather at the time.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He kept chickens behind the house.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The goats belonged to the family next door.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Only one of the dogs was ours.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The brown dog followed us everywhere.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We called him King because he walked so proudly.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You gave him that name yourself.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I remember it better than you think.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Shall we ask Grandma to settle this?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Plans that changed",
+    "role": "Travel companion",
+    "description": "Tell a friend what happened to a trip you had been arranging. Keep the time relationships clear.",
+    "lines": [
+      {
+        "en": "I used to travel there every summer.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I haven’t been back for three years.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We were planning to leave last Friday.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I had already packed my clothes.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Then my cousin called from the station.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The train hadn’t arrived by eight o’clock.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We waited until the ticket office closed.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Nobody could tell us what had happened.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I would have stayed a little longer.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My cousin needed to get home early.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We might still go next month.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Have you ever taken that route yourself?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Would you go again if you could?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’d rather travel during the day.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We won’t need to book a hotel.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My uncle has offered us his spare room.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He’ll be expecting us before sunset.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ll let you know when we decide.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You could come along this time.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "What would you do in my place?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "Lost property desk",
+    "role": "Station attendant",
+    "description": "A passenger describes a missing bag. Ask for specific details and distinguish similar objects.",
+    "lines": [
+      {
+        "en": "Where did you last see the bag?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Were you carrying anything else at the time?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "What colour was the shoulder strap?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Did it have a zip or a buckle?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Was there a name on the label?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Which compartment held your keys?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Can you describe the pattern on the lining?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "How large was the notebook inside?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Do you remember what was on the cover?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Was it a present from someone?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We found two bags on the platform.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Neither of them has a shoulder strap.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This one came from the waiting room.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Does the mark on the handle look familiar?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "What about the pocket on the outside?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I think we’ve found the right one.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please check that everything is still there.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Is anything missing from the front pocket?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’m glad you came back so quickly.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Take a moment to catch your breath.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 22000
+  },
+  {
+    "title": "How we make garri",
+    "role": "Processor",
+    "description": "Explain your family’s work to a visitor watching a production day. Describe what you see in a measured conversational voice.",
+    "lines": [
+      {
+        "en": "The cassava you see beside the shed came from our family farm early this morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "By the time I arrived, my sisters had already peeled the first two baskets.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "We sit under this tree because the shade lasts until well after midday.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can you hear the machine running in the building across the road?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "That’s where we take the washed cassava when we’re ready to grate it.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "My grandmother remembers doing all that work with a small grater in her hands.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "These heavy bags contain grated cassava from a batch we started a few days ago.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We mark each bag so we can tell which batch it belongs to.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The press has made the bags much flatter than they were when we filled them.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If you look closely, you’ll see the difference between the coarse pieces and the fine ones.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "My brother built this wooden frame to hold the sieve steady while we work.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The women at the far end of the shed are roasting the garri in wide pans.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can smell it from the road when the wind blows in this direction.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Some customers prefer the yellow garri that we make with a little palm oil.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Others ask for the white variety because that’s what they grew up eating.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We spread each batch out to cool before we pack it for the market.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How much do you think a full basin like this weighs when it’s ready?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The smallest bags on that shelf are for people who live on their own.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Our busiest days are usually the two days before the main market opens.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "When everyone has gone home, I sit here and write down what we sold.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "A day at the festival",
+    "role": "Community guide",
+    "description": "You welcome a first-time visitor to a fictional town festival. Describe the people and events around you.",
+    "lines": [
+      {
+        "en": "People have been arriving since dawn to find a good place along the main road.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If we stand beside the old post office, we’ll have a clear view of the square.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Do you see the women in matching wrappers coming down the hill towards us?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "They’ve been meeting every evening for the past month to practise their dance.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The youngest member of the group is the one carrying the little bell.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Listen to how the drums answer each other from opposite ends of the square.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "As soon as the lead singer raises her hand, the whole crowd joins in.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I used to watch from my father’s shoulders when I was too small to see.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "These days I’m the one looking for a place where my children can stand.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s a quiet courtyard behind the hall if you’d like to sit down for a while.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The smell coming from those stalls is roasted corn mixed with smoke from the fires.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like to try some before we go back to the main road?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "My aunt has been selling food at this festival since before I was born.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She always keeps a little extra for relatives who arrive after the procession.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The next group will perform a song that tells the story of our town.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You’ll hear the name of the river several times in the first verse.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "When the music stops, leave a path for the dancers to come through.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "We’ll follow them as far as the bridge and then turn back towards the hall.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "By sunset the square will be full of families sharing food and taking photographs.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I hope you’ll come back next year and bring the rest of your family.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "The tortoise and the drum",
+    "role": "Storyteller",
+    "description": "Tell an original animal story to family after dinner. Keep a steady narrative voice and let the questions invite a response.",
+    "lines": [
+      {
+        "en": "One dry season, a tortoise found a little drum lying in the middle of a dusty path.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "He tapped it once with his foot, and a ripe pear fell from a nearby tree.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "What do you think he did when he realized how sweet that pear tasted?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "He tapped the drum again and looked up with his mouth wide open.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This time a small twig landed squarely on the tip of his nose.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A bird watching from a branch laughed so hard that she nearly fell off.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The tortoise asked the bird whether she knew who had left the drum there.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She told him that the drummer had gone to the stream for a drink.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Before the bird could say another word, the tortoise rolled the drum into the bushes.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "He wanted to keep all the fruit in the forest for himself.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "All afternoon he beat that drum until his feet were sore and his ears were ringing.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Only one thing fell from the tree, and it was a very dry leaf.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Towards evening the drummer returned with a basket and a long wooden stick.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He looked around the empty path and called out for his missing drum.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "From somewhere in the bushes came a tired voice asking for one more pear.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The drummer lifted his stick and gently shook a branch just above the tortoise.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Down came three ripe pears, one after another, into the soft grass.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Now the tortoise understood what had happened when he first tapped the drum.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He rolled it back onto the path and offered the drummer the biggest pear.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "To this day, whenever he hears a drum, he looks up before he starts dancing.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "Why the lights went out",
+    "role": "Building caretaker",
+    "description": "Explain a power interruption to residents who arrived home at different times. Separate what you saw from what you were told.",
+    "lines": [
+      {
+        "en": "At about a quarter past five, the lights went out in all four buildings at once.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I was standing by the gate when the woman across the road called out to me.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "She wanted to know whether we had lost power on our side of the street too.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "From where I stood, I could see that the shops were already using their generators.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The first person I called was the electrician who looks after our building.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He was working in another part of town and couldn’t get here before dark.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "While we waited for him, I went round to see who was still at home.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Most of the upstairs tenants were out, but the family downstairs had just returned.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "They had heard a loud noise shortly before the lights went out.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I didn’t hear it myself, so I asked them which direction it came from.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "They pointed towards the junction where the road bends around the football field.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "A few minutes later we saw a repair truck coming down the hill.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "One of the workers told us they were still trying to locate the fault.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "He couldn’t say how long it would take to get the lights back on.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "By the time our electrician arrived, half the street had power again.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Our lights came back just as he was speaking to the team at the junction.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I waited another twenty minutes to make sure the supply was steady before I left.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Has anybody on the top floor had another interruption since then?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "If it happens again tonight, please make a note of the time and let me know.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I’ll put everything we’ve heard into one report for the residents’ meeting tomorrow.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "Cooking for a crowd",
+    "role": "Event cook",
+    "description": "Talk an assistant through the order of work for a large family lunch. Use natural pauses between instructions.",
+    "lines": [
+      {
+        "en": "Before we start, let’s check how many people have actually said they’re coming for lunch.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The list on the fridge includes the six visitors who arrived late last night.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If each table seats eight people, how many more chairs will we need outside?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Please ask the neighbours whether we can borrow their large pot for the rice.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I’ve already put the washed vegetables in separate bowls beside the kitchen window.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The smaller bowl contains the leaves we’ll add to the soup just before serving.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Could you find out whether anyone would prefer their stew without meat today?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I want to set a portion aside before we mix everything together.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "While the onions are cooking, we can arrange the plates at the other end of the table.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Leave enough space between the bowls for people to put down their plates.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We’ll serve the older guests first so they don’t have to stand in the queue.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Once the first group has eaten, bring the empty dishes straight back to the kitchen.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "There should be enough food left for everyone who’s helping us this afternoon.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did you remember to keep a plate for the driver who brought the chairs?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "He said he’d come back as soon as he finished his next delivery.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Let’s move the drinks into the shade before the sun reaches that side of the yard.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I thought we had more cups than this when we counted them yesterday.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Perhaps somebody has already taken a few trays out to the front of the house.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "When you’ve finished laying the tables, come and taste the stew with me.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "After all this cooking, I’m looking forward to sitting down beside you for a meal.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "Comparing two journeys",
+    "role": "Commuter",
+    "description": "A new colleague is deciding how to get to work. Explain the tradeoffs from your own experience.",
+    "lines": [
+      {
+        "en": "There are two ways to get to the office from the part of town where you live.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The shorter route takes you through the market and past the entrance to the hospital.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "On a quiet morning you can cover that distance in less than twenty minutes.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The trouble starts when the delivery trucks arrive and block one side of the road.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If you leave home after seven, you could spend half an hour at that junction alone.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The other road is longer, but the buses stop less often along the way.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I usually take that route on days when I have an early meeting.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How much did the conductor charge you when you came for your interview last week?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "That sounds about right for a journey from the park to the centre of town.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can save a little money by walking the last stretch from the roundabout.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "It’s a pleasant walk in the morning before the sun gets too strong.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Coming home is a different story, especially when it starts raining around closing time.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Some evenings I wait at the office until the worst of the traffic has passed.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s a small café downstairs where a few of us sit and talk while we wait.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you like me to introduce you to someone who lives near your street?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "She sometimes shares a taxi with two other people who work in our building.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I think they meet outside the pharmacy at ten minutes to seven every morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If you’re interested, I’ll ask her whether there’s room for one more person.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "You could try both routes this week and see which one works better for you.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Whatever you decide, give yourself a little extra time on your first day.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "A letter to my sister",
+    "role": "Older sibling",
+    "description": "Read a personal letter aloud as if your sister were sitting across from you. Keep the voice warm and unhurried.",
+    "lines": [
+      {
+        "en": "Your letter arrived on a day when I really needed to hear a familiar voice.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I read the first page standing at the gate with my shopping still in my hands.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "By the time I reached the second page, I was laughing so loudly that the neighbours came out.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "How did you manage to get everybody into one photograph without waking the baby?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "I’ve put the picture on the wall beside the clock so I can see it every morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The little boy in the striped shirt looks more like his father every day.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please tell him I still have the drawing he tucked into my bag when I left.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Things here have settled down a little since the last time we spoke on the phone.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I finally found a place to buy the kind of bread we used to eat at home.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The woman who runs the bakery grew up just a few streets away from us.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you believe that she remembers the yellow bicycle we used to share?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We spent most of Saturday afternoon trying to remember the names of our old neighbours.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I wish you’d been there to help us fill in some of the gaps.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "When you write back, tell me what happened to the family that lived behind the church.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I’ve been wondering whether their eldest daughter ever opened the shop she talked about.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "There’s so much more I want to tell you when we have time to sit together.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "If everything goes according to plan, I should be home a week before Christmas.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Please keep that last bit to yourself until I’ve bought my ticket.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I want to see the look on Mum’s face when I walk into the kitchen.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Until then, give everyone a hug from me and keep sending those wonderful photographs.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 30000
+  },
+  {
+    "title": "Reading the sales figures",
+    "role": "Cooperative treasurer",
+    "description": "Present fictional monthly figures to members. Give the numbers room without breaking the rhythm of each sentence.",
+    "lines": [
+      {
+        "en": "We began the month with forty bags of rice and ended it with just seven.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Of the thirty-three bags we sold, twenty went to the same customer in one order.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The remaining thirteen bags were sold to families living in and around this neighbourhood.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Can everyone at the back see the figures in the last column on the right?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The first row shows what we spent on transport during the first week of June.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We paid twelve thousand naira for the first trip and eight thousand for the second.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "That brings our total transport cost for the week to twenty thousand naira.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How does that compare with what we paid for the same two trips in May?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Last month the driver charged us an extra five thousand naira to wait overnight.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "This time we had everything ready for him by half past six in the morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The next figure includes the cost of replacing three torn bags before loading the truck.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We bought ten new bags at four hundred and fifty naira each.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Seven of those bags are still in the cupboard behind the office door.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please turn to page four if you’d like to see a copy of the receipt.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You’ll notice that the date on the receipt is the twenty-second of June.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The payment appeared in our records two days later, on the twenty-fourth.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Are there any questions about these figures before we move on to next month’s order?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "If we order fifty bags instead of forty, we’ll need another shelf in the store.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "I’d like us to agree on the quantity before I call the supplier tomorrow morning.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "We can review the transport estimate again once we know how much space we need.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 29000
+  },
+  {
+    "title": "Explaining a game",
+    "role": "Family game host",
+    "description": "Teach relatives a simple counting game at a family gathering. Make rules, exceptions and examples easy to follow.",
+    "lines": [
+      {
+        "en": "Everybody needs a partner, so turn to the person beside you and introduce yourself.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "If you’re the only person left without a partner, come and play on my team.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Each pair gets a small bowl and twelve stones of roughly the same size.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Put all twelve stones in the middle where both of you can reach them easily.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "You can take one stone or two stones each time your turn comes round.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The person who takes the last stone wins the round and gets a point.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Who would like to come up here and show us how the first round works?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Let’s say I take two stones and my partner decides to take just one.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How many stones are left in the middle after we’ve both had a turn?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "That’s right, we’ve taken three altogether, so there are nine still on the table.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Now imagine there are only three stones left and it’s your turn to play.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Would you take one stone or would you take two if you had the choice?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Try it both ways with your partner and see who ends up with the last stone.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "At the end of each round, count the stones before you put them back together.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "The person who went second in the last round gets to start the next one.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Keep track of your points by making a little mark on the paper beside your bowl.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "As soon as one person has won three rounds, the game is over for that pair.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "If you finish early, you can watch another game without telling anyone what to do.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "Does anybody want to go through the rules one more time before we begin?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "When I clap my hands twice, the first player in each pair can make a move.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      }
+    ],
+    "rateKobo": 30000
+  },
+  {
+    "title": "Similar words in context",
+    "role": "Market shopper",
+    "description": "You are helping a friend tell a trader exactly what you need. For Igbo editing, check the words for egg, cloth, bed, cry and bridge in context. Confirm actual tone contrasts with a native reviewer.",
+    "lines": [
+      {
+        "en": "I asked her for an egg because I wanted to fry one for breakfast.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I asked her for a piece of cloth because I wanted to mend my shirt.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Did you see the bed that the carpenter made for my younger sister?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "Did you hear the baby cry when the door slammed shut behind us?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We crossed the bridge before we stopped to buy fruit by the river.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The egg in the small bowl has a crack running down one side.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The cloth in the small bowl is for wiping the dust off the table.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Please put the folded cloth on the bed beside the open window.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I could hear a child crying somewhere near the far end of the bridge.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "How much would it cost to carry that bed all the way across town?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "She wrapped each egg in a strip of cloth before putting it into the basket.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "The carpenter who made our bed lives just across the bridge from here.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Why did you start crying when I asked you where the cloth had gone?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "We found a single egg in the grass underneath the wooden bench.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I thought you said the blue cloth was still hanging behind the door.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "Could you move the bed a little closer to the wall before you leave?",
+        "ig": "",
+        "direction": "Ask one listener directly. Leave a beat for the answer."
+      },
+      {
+        "en": "The last time we crossed that bridge, the river was almost completely dry.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "He tried to hide the tears in his eyes by turning his face towards the window.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      },
+      {
+        "en": "I bought six eggs, but only five of them made it home in one piece.",
+        "ig": "",
+        "direction": "Keep the thought connected across the pause."
+      },
+      {
+        "en": "That piece of cloth is long enough to cover the entire bed if you unfold it.",
+        "ig": "",
+        "direction": "Use your everyday speaking voice at a comfortable pace."
+      }
+    ],
+    "rateKobo": 29000
+  }
+]

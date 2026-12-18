@@ -70,8 +70,11 @@ class AuditionsController {
   }
 
   @Get('packs')
-  packs(@Session() session: UserSession) {
-    return this.service.list(session.user.id)
+  packs(
+    @Session() session: UserSession,
+    @Query('languages') languages?: string,
+  ) {
+    return this.service.list(session.user.id, languages === 'all')
   }
 
   @Post('packs/:id/claim')
@@ -81,8 +84,11 @@ class AuditionsController {
 
   @Get('dashboard')
   @Header('Cache-Control', 'private, no-store')
-  dashboard(@Session() session: UserSession) {
-    return this.service.dashboard(session.user.id)
+  dashboard(
+    @Session() session: UserSession,
+    @Query('languages') languages?: string,
+  ) {
+    return this.service.dashboard(session.user.id, languages === 'all')
   }
 
   @Get('takes')

@@ -1,3 +1,4 @@
+import { languagesFor, progress, voiceName, spokenText } from "./spoken";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -14,6 +15,7 @@ import { accountKey, request, SessionExpired } from "./auth";
 import { Button, T, I, styles as s, gray, edge, accent } from "./ui";
 import { theme } from "./theme";
 import type { Pack } from "./Capture";
+import { pendingUpload } from "./receipt";
 import type { Submission } from "./sync";
 import {
   history,
@@ -34,6 +36,7 @@ type Props = {
   packs: Pack[];
   queue: () => void;
   retake: (entry: Entry) => void;
+  onSnapshot: (entries: Entry[]) => void;
   resume: (p: Pack) => void;
 };
 const palette = {
@@ -86,6 +89,7 @@ export default function Dashboard({
   queue,
   retake,
   resume,
+  onSnapshot,
 }: Props) {
   const key = accountKey + "-dashboard-v1-" + id;
   const [snapshot, set] = useState<Snapshot | null>(() => cached(key));
@@ -99,10 +103,13 @@ export default function Dashboard({
     const run = ++generation.current;
     load(true);
     try {
-      const result = await request<Omit<Snapshot, "syncedAt">>("dashboard");
+      const result = await request<Omit<Snapshot, "syncedAt">>(
+        "dashboard?languages=all",
+      );
       if (run !== generation.current) return;
       const next = { ...result, syncedAt: new Date().toISOString() };
       set(next);
+      onSnapshot(next.items);
       db.setItemSync(key, JSON.stringify(next));
       fail(false);
     } catch (error) {
@@ -112,8 +119,8 @@ export default function Dashboard({
     } finally {
       if (run === generation.current) load(false);
     }
-  }, [key, online]);
-  const queued = items.filter((i) => !i.receiptId).length;
+  }, [key, online, onSnapshot]);
+  const queued = items.filter(pendingUpload).length;
   useEffect(() => {
     if (!online) {
       load(false);
@@ -132,12 +139,9 @@ export default function Dashboard({
       clearInterval(poll);
     };
   }, [refresh, online, queued]);
+  const { next } = progress([...items, ...(snapshot?.items ?? [])]);
   const pendingPacks = packs.filter((p) =>
-    p.lines.some(
-      (l) =>
-        !items.some((i) => i.packId === p.id && i.lineId === l.id) &&
-        !snapshot?.items.some((i) => i.packId === p.id && i.lineId === l.id),
-    ),
+    languagesFor(p).some((language) => next(p, language) >= 0),
   );
   return (
     <HistoryView
@@ -146,6 +150,7 @@ export default function Dashboard({
       entries={history(snapshot?.items ?? [], items, packs)}
       snapshot={snapshot}
       queued={queued}
+      saved={items.filter((i) => i.conflictingReceiptId).length}
       pendingPacks={pendingPacks}
       online={online}
       failed={failed}
@@ -154,7 +159,7 @@ export default function Dashboard({
       queue={queue}
       retake={retake}
       queuedRetries={items
-        .filter((i) => !i.receiptId && i.replacesReceiptId)
+        .filter((i) => pendingUpload(i) && i.replacesReceiptId)
         .map((i) => i.replacesReceiptId!)}
       resume={resume}
     />
@@ -170,6 +175,7 @@ type ViewProps = Pick<
   entries: Entry[];
   snapshot: Snapshot | null;
   queued: number;
+  saved?: number;
   pendingPacks: Pack[];
   loading: boolean;
   failed: boolean;
@@ -183,6 +189,7 @@ export function HistoryView({
   queuedRetries = [],
   snapshot,
   queued,
+  saved = 0,
   pendingPacks,
   online,
   failed,
@@ -194,6 +201,12 @@ export function HistoryView({
   const t: Translate = (en, ig) => (lang === "en" ? en : ig);
   const [filter, select] = useState<Decision | null>(null);
   const [open, expand] = useState(focusReceipt ?? "");
+  const fees = entries.flatMap((item) => (item.ttsFee ? [item.ttsFee] : []));
+  const outstanding = fees.reduce(
+    (sum, f) => sum + (f.paidAt ? 0 : f.amountKobo),
+    0,
+  );
+  const paid = fees.reduce((sum, f) => sum + (f.paidAt ? f.amountKobo : 0), 0);
   const replaced = new Set(entries.map((i) => i.replacesReceiptId));
   const visible = filter
     ? entries.filter((i) => i.status === filter)
@@ -258,21 +271,29 @@ export function HistoryView({
             <View style={s.row}>
               <I name="wallet-outline" color={accent} size={19} />
               <T bold size={15}>
-                {t("Estimated earnings", "Atụmatụ ego")}
+                {fees.length
+                  ? t("Voice fees due", "Ụgwọ olu fọdụrụ")
+                  : t("Estimated earnings", "Atụmatụ ego")}
               </T>
             </View>
             <T bold size={38} adjustsFontSizeToFit numberOfLines={1}>
               {snapshot
-                ? naira(snapshot.estimatedKobo)
+                ? naira(fees.length ? outstanding : snapshot.estimatedKobo)
                 : syncing
                   ? "…"
                   : t("Unavailable", "Adịghị")}
             </T>
             <T color={theme.mint} size={13}>
-              {t(
-                "Pilot only. Approved lines count toward this estimate. No payouts.",
-                "Nnwale naanị. Naanị ahịrị a kwadoro ka a na-agụ. A gaghị akwụ ego.",
-              )}
+              {fees.length
+                ? t("Paid", "Akwụla ụgwọ") +
+                  " · " +
+                  naira(paid) +
+                  " · " +
+                  t("Paid outside ÓLÚ", "A na-akwụ ụgwọ n’èzí ÓLÚ")
+                : t(
+                    "Pilot estimate only. Fees apply only to approved licensed audio.",
+                    "Atụmatụ nnwale naanị. Ụgwọ bụ maka ndekọ olu e nyere ikike ma kwado.",
+                  )}
             </T>
             <View style={[s.row, css.stats]}>
               {tabs.map((k) => (
@@ -335,6 +356,22 @@ export function HistoryView({
             </T>
             <I name="chevron-forward" color={gray} size={16} />
           </Pressable>
+          {saved > 0 && (
+            <Pressable
+              accessibilityRole="button"
+              onPress={queue}
+              style={[s.row, css.queue]}
+            >
+              <I name="phone-portrait-outline" size={20} color={accent} />
+              <T style={{ flex: 1 }} bold size={14}>
+                {t("Saved on this device", "Echekwara na ekwentị a")}
+              </T>
+              <T color={gray} size={14}>
+                {saved}
+              </T>
+              <I name="chevron-forward" color={gray} size={16} />
+            </Pressable>
+          )}
           <View style={[s.row, css.between]}>
             <T bold size={20} style={{ flex: 1 }}>
               {filter
@@ -400,6 +437,7 @@ export function HistoryView({
                 <I name="play-circle-outline" color={accent} />
                 <T bold style={{ flex: 1 }}>
                   {p.title}
+                  {p.languageName && " · " + p.languageName}
                 </T>
                 <I name="chevron-forward" color={gray} size={16} />
               </Pressable>
@@ -427,6 +465,7 @@ function HistoryRow({
   toggle: () => void;
 }) {
   const color = palette[item.status];
+  const spoken = item.spokenLanguage ?? "ig-NG";
   const label = t("Line", "Ahịrị") + " " + item.lineId.padStart(2, "0");
   return (
     <View style={[s.divider, { gap: 10 }]}>
@@ -447,7 +486,7 @@ function HistoryRow({
           <View style={{ flex: 1, gap: 3 }}>
             <T bold>{item.title}</T>
             <T color={gray} size={12}>
-              {label} · {item.seconds.toFixed(1)}s
+              {label} · {voiceName(item, spoken)} · {item.seconds.toFixed(1)}s
               {item.receivedAt
                 ? " · " + stamp(item.receivedAt).split(" · ")[0]
                 : ""}
@@ -460,16 +499,17 @@ function HistoryRow({
           />
         </View>
         <T numberOfLines={expanded ? undefined : 2} size={15}>
-          {item.ig}
+          {spokenText(item, spoken)}
         </T>
         <View style={s.row}>
           <I name={statusIcon[item.status]} size={16} color={color} />
           <T size={13} bold color={color} style={{ flex: 1 }}>
             {statusText(item.status, t)}
           </T>
-          {item.status === "approved" && (
-            <T bold color={color} size={15}>
-              +{naira(item.earnedKobo)}
+          {item.ttsFee && (
+            <T bold color={color} size={14}>
+              {item.ttsFee.paidAt ? t("Paid", "Akwụla") : t("Due", "Fọdụrụ")} ·{" "}
+              {naira(item.ttsFee.amountKobo)}
             </T>
           )}
         </View>
@@ -517,14 +557,33 @@ function HistoryRow({
             {item.role} ·{" "}
             {item.mode === "video" ? t("Video", "Vidiyo") : t("Audio", "Olu")}
           </T>
-          <T size={14}>{item.en}</T>
+          {(item.language ? ["en-NG"] : languagesFor(item))
+            .filter((l) => l !== spoken)
+            .map((l) => (
+              <T key={l} size={14}>
+                {voiceName(item, l)} · {spokenText(item, l)}
+              </T>
+            ))}
           <T size={14} color={gray}>
             {item.direction}
           </T>
           <T size={14}>
-            {t("Rate per approved line", "Ọnụ ego maka ahịrị a kwadoro")} ·{" "}
-            {naira(item.rateKobo)}
+            {item.ttsFee || item.ttsPending
+              ? t(
+                  "Rate per approved audio take",
+                  "Ụgwọ maka ndekọ olu a kwadoro",
+                )
+              : t("Pilot estimate only", "Atụmatụ nnwale naanị")}{" "}
+            · {naira(item.rateKobo)}
           </T>
+          {item.ttsFee && (
+            <T bold>
+              {item.ttsFee.paidAt
+                ? t("Paid", "Akwụla") + " · " + stamp(item.ttsFee.paidAt)
+                : t("Payment due", "Ụgwọ fọdụrụ")}{" "}
+              · {naira(item.ttsFee.amountKobo)}
+            </T>
+          )}
           {item.receivedAt && (
             <T color={gray} size={13}>
               {t("Received", "Anatara")} · {stamp(item.receivedAt)}

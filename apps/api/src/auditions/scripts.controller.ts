@@ -32,6 +32,10 @@ export class ScriptsController {
   create(@Session() s: UserSession, @Body() body: Input) {
     return this.service.scripts.create(identify(s), body)
   }
+  @Post('languages')
+  cloneLanguage(@Session() s: UserSession, @Body() body: Input) {
+    return this.service.scripts.cloneLanguage(identify(s), body)
+  }
   @Post(':id')
   save(
     @Session() s: UserSession,

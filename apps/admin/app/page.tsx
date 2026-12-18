@@ -27,15 +27,16 @@ import {
   TextAlignStart,
   TriangleAlert,
 } from "lucide-react";
-import { prompts, type SpokenLanguage } from "./spoken";
+import { spokenPrompt } from "./spoken";
 type Status = "pending" | "approved" | "rejected";
 type Take = {
   receiptId: string;
   title: string;
   role: string;
   lineId: string;
-  spokenLanguage?: SpokenLanguage;
-  ig: string;
+  spokenLanguage?: string;
+  ig?: string;
+  translation?: string;
   en: string;
   direction: string;
   mode: "video" | "audio";
@@ -61,7 +62,7 @@ const icons = {
   rejected: CircleX,
   all: Layers,
 };
-const prompt = (t: Take) => prompts[t.spokenLanguage ?? "ig-NG"];
+const prompt = (t: Take) => spokenPrompt(t.spokenLanguage ?? "ig-NG");
 const line = (t: Take) =>
   "Line " + t.lineId.padStart(2, "0") + " · " + prompt(t).label;
 const date = (s: string) =>
@@ -546,7 +547,7 @@ export default function Studio() {
     (t) =>
       (filter === "all" || t.status === filter) &&
       (mode === "all" || t.mode === mode) &&
-      [t.title, t.ig, t.en, t.role, line(t), t.participant]
+      [t.title, t.ig, t.translation, t.en, t.role, line(t), t.participant]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -731,12 +732,12 @@ export default function Studio() {
                     </div>
                     <h3>
                       <TextAlignStart />
-                      {prompt(take).field === "ig"
+                      {prompt(take).field !== "en"
                         ? "Nigerian English"
                         : "Igbo"}{" "}
                       reference
                     </h3>
-                    <p>{prompt(take).field === "ig" ? take.en : take.ig}</p>
+                    <p>{prompt(take).field !== "en" ? take.en : take.ig}</p>
                   </section>
                   <section>
                     <h3>

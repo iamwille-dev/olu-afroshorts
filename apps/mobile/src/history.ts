@@ -1,27 +1,28 @@
+import type { LanguageInfo, Prompt } from "./spoken";
 import type { Pack } from "./Capture";
 import type { Submission } from "./sync";
 
 export type Decision = "approved" | "pending" | "rejected";
-export type Entry = {
-  receiptId: string;
-  replacesReceiptId?: string | null;
-  takeId: string;
-  packId: string;
-  lineId: string;
-  title: string;
-  role: string;
-  ig: string;
-  en: string;
-  direction: string;
-  mode: "audio" | "video";
-  seconds: number;
-  receivedAt: string | null;
-  reviewedAt: string | null;
-  status: Decision;
-  reason: string | null;
-  rateKobo: number;
-  earnedKobo: number;
-};
+export type Entry = LanguageInfo &
+  Prompt &
+  import("./spoken").RecordedLine & {
+    receiptId: string;
+    replacesReceiptId?: string | null;
+    takeId: string;
+    title: string;
+    role: string;
+    direction: string;
+    mode: "audio" | "video";
+    seconds: number;
+    receivedAt: string | null;
+    reviewedAt: string | null;
+    status: Decision;
+    reason: string | null;
+    rateKobo: number;
+    earnedKobo: number;
+    ttsPending?: boolean;
+    ttsFee?: { amountKobo: number; paidAt: string | null };
+  };
 export type Snapshot = {
   estimatedKobo: number;
   items: Entry[];
@@ -49,12 +50,19 @@ export function history(
       replacesReceiptId: item.replacesReceiptId,
       packId,
       lineId,
+      spokenLanguage: item.spokenLanguage ?? "ig-NG",
       takeId: take.id,
       mode: take.mode,
       seconds: take.duration,
       title: pack.title,
       role: pack.role,
-      ig: line.ig,
+      ...(pack.language
+        ? {
+            language: pack.language,
+            languageName: pack.languageName,
+            translation: line.translation,
+          }
+        : { ig: line.ig }),
       en: line.en,
       direction: line.direction,
       rateKobo: pack.rateKobo,

@@ -1,39 +1,19 @@
+import { pendingUpload, resolveConflict, verifyReceipt } from "./receipt";
 import { useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { auth, base } from "./auth";
+import { auth, base, request as apiRequest } from "./auth";
 import type { Take } from "./CameraScreen";
 
-export type Submission = {
-  packId: string;
-  lineId: string;
+import type { RecordedLine } from "./spoken";
+
+export type Submission = RecordedLine & {
   take: Take;
   receiptId?: string;
+  conflictingReceiptId?: string;
   replacesReceiptId?: string;
 };
 
 type Progress = { activeId?: string; percent: number; error?: string };
-
-function verifyReceipt(item: Submission, text: string): string | undefined {
-  try {
-    const receipt = JSON.parse(text);
-    if (
-      receipt.status === "received" &&
-      receipt.packId === item.packId &&
-      receipt.lineId === item.lineId &&
-      receipt.takeId === item.take.id &&
-      (receipt.replacesReceiptId ?? undefined) === item.replacesReceiptId &&
-      receipt.mode === item.take.mode &&
-      receipt.bytes === item.take.bytes &&
-      typeof receipt.sha256 === "string" &&
-      /^[0-9a-f]{64}$/.test(receipt.sha256) &&
-      typeof receipt.receiptId === "string" &&
-      receipt.receiptId
-    )
-      return receipt.receiptId;
-  } catch {
-    // A 2xx status alone is insufficient to mark a queued take received.
-  }
-}
 
 export function useSync(
   items: Submission[],
@@ -58,9 +38,9 @@ export function useSync(
     return () => sub.remove();
   }, []);
 
-  const item = items.find((i) => !i.receiptId && !blocked[i.take.id]);
-  const blockedId = items.find((i) => !i.receiptId && blocked[i.take.id])?.take
-    .id;
+  const item = items.find((i) => pendingUpload(i) && !blocked[i.take.id]);
+  const blockedId = items.find((i) => pendingUpload(i) && blocked[i.take.id])
+    ?.take.id;
   const active = enabled && foreground;
   const id = item?.take.id;
   useEffect(() => {
@@ -97,6 +77,9 @@ export function useSync(
         data.append("lineId", lineId);
         data.append("takeId", take.id);
         data.append("mode", take.mode);
+        if (take.mode === "audio" && take.ttsGrant)
+          data.append("ttsGrant", take.ttsGrant);
+        data.append("spokenLanguage", item!.spokenLanguage ?? "ig-NG");
         if (item!.replacesReceiptId)
           data.append("replacesReceiptId", item!.replacesReceiptId);
         const video = take.mode === "video";
@@ -107,7 +90,8 @@ export function useSync(
         } as unknown as Blob);
         const xhr = new XMLHttpRequest();
         request = xhr;
-        xhr.open("POST", base + "/api/v1/auditions/takes");
+        const path = item!.spokenLanguage ? "spoken-takes" : "takes";
+        xhr.open("POST", base + "/api/v1/auditions/" + path);
         xhr.withCredentials = false;
         xhr.timeout = 180000;
         xhr.setRequestHeader("Cookie", cookie);
@@ -124,7 +108,7 @@ export function useSync(
             });
           }
         };
-        xhr.onload = () => {
+        xhr.onload = async () => {
           if (cancelled) return;
           if (xhr.status >= 200 && xhr.status < 300) {
             const receiptId = verifyReceipt(item!, xhr.responseText);
@@ -134,8 +118,23 @@ export function useSync(
             return;
           }
           if (xhr.status === 401) return failed("Please sign in again.", false);
-          if (xhr.status === 409 && item!.replacesReceiptId)
-            return failed("This review has changed. Refresh My tapes.", false);
+          if (xhr.status === 409) {
+            try {
+              const receipts = await apiRequest<unknown>("takes");
+              if (cancelled) return;
+              const saved = resolveConflict(item!, receipts);
+              if (saved) {
+                current.current(saved);
+                return;
+              }
+            } catch {
+              // Keep the original queue entry if the server cannot confirm the conflict.
+            }
+            return failed(
+              "Couldn’t confirm the submission. Your recording is safe on this device. Refresh My tapes before retrying.",
+              false,
+            );
+          }
           if (xhr.status === 413)
             return failed("Recording is too large.", false);
           if (xhr.status === 422) return failed("Check your recording.", false);
